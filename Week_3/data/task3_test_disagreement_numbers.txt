@@ -1,2 +1,0 @@
-cv5: mean power ordinary 0.376 vs NB 0.241; mean sign-error ordinary 0.008 vs NB 0.003; for pairs with gap < 0.01 (n=10 cells) sign-error ordinary 0.036 vs NB 0.011; largest power loss from the correction 0.380
-repcv5x10: mean power ordinary 0.679 vs NB 0.273; mean sign-error ordinary 0.077 vs NB 0.003; for pairs with gap < 0.01 (n=6 cells) sign-error ordinary 0.303 vs NB 0.017; largest power loss from the correction 0.680
