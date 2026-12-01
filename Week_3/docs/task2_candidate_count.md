@@ -1,6 +1,6 @@
 # Task 2: does trying more models help?
 
-Group 4 (Palak Rajput, Sinchana Naik, Rouchelle Philip). cv5 only, 100 replicates at each of n = 50, 100, 200, 500, 1000, 2000, synthetic pilot (`reference_results_v2.csv`, `reference_truth_v2.csv`). For each k, every subset of k classifiers from the six (15, 20, 15, 6, 1 subsets). Within a subset the declared winner is the member with the highest mean cv5 AUC. Winner-correct = it is also the member with the highest truth. Optimism = its cv5 AUC minus its own truth. Rates are computed per subset, then averaged over the subsets of that size. Truth at the sample size; the asymptotic version is in the table file too.
+ cv5 only, 100 replicates at each of n = 50, 100, 200, 500, 1000, 2000, synthetic pilot (`reference_results_v2.csv`, `reference_truth_v2.csv`). For each k, every subset of k classifiers from the six (15, 20, 15, 6, 1 subsets). Within a subset the declared winner is the member with the highest mean cv5 AUC. Winner-correct = it is also the member with the highest truth. Optimism = its cv5 AUC minus its own truth. Rates are computed per subset, then averaged over the subsets of that size. Truth at the sample size; the asymptotic version is in the table file too.
 
 Code: `src/task2_candidate_count.py` (tests: `src/test_task2.py`). Outputs: `Results/task2_candidate_count_table.csv`, `Results/task2_per_subset.csv`, `Results/task2_candidate_count_plot.png`.
 
