@@ -1,0 +1,685 @@
+truth,n_sub,k,subset,winner_correct,optimism,true_best_in_subset,replicates_used,ties_excluded
+A_truth_at_n,50,2,dtree gb,0.711340,0.070306,gb,97,3
+B_asymptotic,50,2,dtree gb,0.711340,-0.133659,gb,97,3
+A_truth_at_n,50,2,dtree knn,0.717172,0.066915,knn,99,1
+B_asymptotic,50,2,dtree knn,0.282828,-0.063802,dtree,99,1
+A_truth_at_n,50,2,dtree logreg,0.848485,0.057874,logreg,99,1
+B_asymptotic,50,2,dtree logreg,0.848485,-0.058911,logreg,99,1
+A_truth_at_n,50,2,dtree rf,0.828283,0.055032,rf,99,1
+B_asymptotic,50,2,dtree rf,0.828283,-0.107856,rf,99,1
+A_truth_at_n,50,2,dtree svm,0.814433,0.073673,svm,97,3
+B_asymptotic,50,2,dtree svm,0.814433,-0.073143,svm,97,3
+A_truth_at_n,50,2,gb knn,0.444444,0.077538,knn,99,1
+B_asymptotic,50,2,gb knn,0.555556,-0.090450,gb,99,1
+A_truth_at_n,50,2,gb logreg,0.683673,0.063566,logreg,98,2
+B_asymptotic,50,2,gb logreg,0.316327,-0.076038,gb,98,2
+A_truth_at_n,50,2,gb rf,0.622449,0.069269,rf,98,2
+B_asymptotic,50,2,gb rf,0.377551,-0.110459,gb,98,2
+A_truth_at_n,50,2,gb svm,0.636364,0.077084,svm,99,1
+B_asymptotic,50,2,gb svm,0.363636,-0.089102,gb,99,1
+A_truth_at_n,50,2,knn logreg,0.711340,0.058132,logreg,97,3
+B_asymptotic,50,2,knn logreg,0.711340,-0.048923,logreg,97,3
+A_truth_at_n,50,2,knn rf,0.597938,0.065838,rf,97,3
+B_asymptotic,50,2,knn rf,0.597938,-0.074048,rf,97,3
+A_truth_at_n,50,2,knn svm,0.729167,0.057785,svm,96,4
+B_asymptotic,50,2,knn svm,0.729167,-0.073767,svm,96,4
+A_truth_at_n,50,2,logreg rf,0.646465,0.060548,logreg,99,1
+B_asymptotic,50,2,logreg rf,0.353535,-0.063896,rf,99,1
+A_truth_at_n,50,2,logreg svm,0.547368,0.062556,logreg,95,5
+B_asymptotic,50,2,logreg svm,0.452632,-0.058127,svm,95,5
+A_truth_at_n,50,2,rf svm,0.639175,0.062716,svm,97,3
+B_asymptotic,50,2,rf svm,0.639175,-0.083684,svm,97,3
+A_truth_at_n,50,3,dtree gb knn,0.406250,0.098301,knn,96,4
+B_asymptotic,50,3,dtree gb knn,0.437500,-0.068437,gb,96,4
+A_truth_at_n,50,3,dtree gb logreg,0.604167,0.090154,logreg,96,4
+B_asymptotic,50,3,dtree gb logreg,0.270833,-0.053914,gb,96,4
+A_truth_at_n,50,3,dtree gb rf,0.535354,0.086179,rf,99,1
+B_asymptotic,50,3,dtree gb rf,0.353535,-0.094605,gb,99,1
+A_truth_at_n,50,3,dtree gb svm,0.604167,0.099037,svm,96,4
+B_asymptotic,50,3,dtree gb svm,0.281250,-0.065757,gb,96,4
+A_truth_at_n,50,3,dtree knn logreg,0.659794,0.076994,logreg,97,3
+B_asymptotic,50,3,dtree knn logreg,0.659794,-0.037505,logreg,97,3
+A_truth_at_n,50,3,dtree knn rf,0.520408,0.083292,rf,98,2
+B_asymptotic,50,3,dtree knn rf,0.520408,-0.060648,rf,98,2
+A_truth_at_n,50,3,dtree knn svm,0.608247,0.088726,svm,97,3
+B_asymptotic,50,3,dtree knn svm,0.608247,-0.050876,svm,97,3
+A_truth_at_n,50,3,dtree logreg rf,0.628866,0.078463,logreg,97,3
+B_asymptotic,50,3,dtree logreg rf,0.309278,-0.048241,rf,97,3
+A_truth_at_n,50,3,dtree logreg svm,0.489362,0.086723,logreg,94,6
+B_asymptotic,50,3,dtree logreg svm,0.414894,-0.039873,svm,94,6
+A_truth_at_n,50,3,dtree rf svm,0.587629,0.082323,svm,97,3
+B_asymptotic,50,3,dtree rf svm,0.587629,-0.067519,svm,97,3
+A_truth_at_n,50,3,gb knn logreg,0.531250,0.085303,logreg,96,4
+B_asymptotic,50,3,gb knn logreg,0.270833,-0.050509,gb,96,4
+A_truth_at_n,50,3,gb knn rf,0.408163,0.093772,rf,98,2
+B_asymptotic,50,3,gb knn rf,0.316327,-0.069371,gb,98,2
+A_truth_at_n,50,3,gb knn svm,0.489796,0.090813,svm,98,2
+B_asymptotic,50,3,gb knn svm,0.357143,-0.070597,gb,98,2
+A_truth_at_n,50,3,gb logreg rf,0.479167,0.087824,logreg,96,4
+B_asymptotic,50,3,gb logreg rf,0.239583,-0.058625,gb,96,4
+A_truth_at_n,50,3,gb logreg svm,0.391753,0.088092,logreg,97,3
+B_asymptotic,50,3,gb logreg svm,0.237113,-0.055470,gb,97,3
+A_truth_at_n,50,3,gb rf svm,0.494845,0.092252,svm,97,3
+B_asymptotic,50,3,gb rf svm,0.268041,-0.071591,gb,97,3
+A_truth_at_n,50,3,knn logreg rf,0.547368,0.077559,logreg,95,5
+B_asymptotic,50,3,knn logreg rf,0.263158,-0.043097,rf,95,5
+A_truth_at_n,50,3,knn logreg svm,0.505495,0.073059,logreg,91,9
+B_asymptotic,50,3,knn logreg svm,0.373626,-0.045646,svm,91,9
+A_truth_at_n,50,3,knn rf svm,0.516129,0.079460,svm,93,7
+B_asymptotic,50,3,knn rf svm,0.516129,-0.061647,svm,93,7
+A_truth_at_n,50,3,logreg rf svm,0.419355,0.079903,logreg,93,7
+B_asymptotic,50,3,logreg rf svm,0.365591,-0.049420,svm,93,7
+A_truth_at_n,50,4,dtree gb knn logreg,0.510638,0.100786,logreg,94,6
+B_asymptotic,50,4,dtree gb knn logreg,0.223404,-0.036190,gb,94,6
+A_truth_at_n,50,4,dtree gb knn rf,0.373737,0.104103,rf,99,1
+B_asymptotic,50,4,dtree gb knn rf,0.292929,-0.059891,gb,99,1
+A_truth_at_n,50,4,dtree gb knn svm,0.463158,0.111395,svm,95,5
+B_asymptotic,50,4,dtree gb knn svm,0.273684,-0.048023,gb,95,5
+A_truth_at_n,50,4,dtree gb logreg rf,0.447917,0.099513,logreg,96,4
+B_asymptotic,50,4,dtree gb logreg rf,0.218750,-0.048593,gb,96,4
+A_truth_at_n,50,4,dtree gb logreg svm,0.368421,0.105686,logreg,95,5
+B_asymptotic,50,4,dtree gb logreg svm,0.200000,-0.038948,gb,95,5
+A_truth_at_n,50,4,dtree gb rf svm,0.453608,0.105046,svm,97,3
+B_asymptotic,50,4,dtree gb rf svm,0.247423,-0.060258,gb,97,3
+A_truth_at_n,50,4,dtree knn logreg rf,0.520833,0.089746,logreg,96,4
+B_asymptotic,50,4,dtree knn logreg rf,0.229167,-0.033760,rf,96,4
+A_truth_at_n,50,4,dtree knn logreg svm,0.456522,0.092017,logreg,92,8
+B_asymptotic,50,4,dtree knn logreg svm,0.336957,-0.032723,svm,92,8
+A_truth_at_n,50,4,dtree knn rf svm,0.468085,0.096732,svm,94,6
+B_asymptotic,50,4,dtree knn rf svm,0.468085,-0.047680,svm,94,6
+A_truth_at_n,50,4,dtree logreg rf svm,0.402174,0.095947,logreg,92,8
+B_asymptotic,50,4,dtree logreg rf svm,0.347826,-0.036042,svm,92,8
+A_truth_at_n,50,4,gb knn logreg rf,0.414894,0.099446,logreg,94,6
+B_asymptotic,50,4,gb knn logreg rf,0.223404,-0.042414,gb,94,6
+A_truth_at_n,50,4,gb knn logreg svm,0.372340,0.094993,logreg,94,6
+B_asymptotic,50,4,gb knn logreg svm,0.244681,-0.047400,gb,94,6
+A_truth_at_n,50,4,gb knn rf svm,0.378947,0.105284,svm,95,5
+B_asymptotic,50,4,gb knn rf svm,0.273684,-0.055112,gb,95,5
+A_truth_at_n,50,4,gb logreg rf svm,0.305263,0.100269,logreg,95,5
+B_asymptotic,50,4,gb logreg rf svm,0.210526,-0.047619,gb,95,5
+A_truth_at_n,50,4,knn logreg rf svm,0.386364,0.087829,logreg,88,12
+B_asymptotic,50,4,knn logreg rf svm,0.318182,-0.039299,svm,88,12
+A_truth_at_n,50,5,dtree gb knn logreg rf,0.389474,0.107888,logreg,95,5
+B_asymptotic,50,5,dtree gb knn logreg rf,0.200000,-0.035263,gb,95,5
+A_truth_at_n,50,5,dtree gb knn logreg svm,0.354839,0.109719,logreg,93,7
+B_asymptotic,50,5,dtree gb knn logreg svm,0.204301,-0.033346,gb,93,7
+A_truth_at_n,50,5,dtree gb knn rf svm,0.347368,0.116312,svm,95,5
+B_asymptotic,50,5,dtree gb knn rf svm,0.252632,-0.045141,gb,95,5
+A_truth_at_n,50,5,dtree gb logreg rf svm,0.287234,0.111907,logreg,94,6
+B_asymptotic,50,5,dtree gb logreg rf svm,0.191489,-0.037407,gb,94,6
+A_truth_at_n,50,5,dtree knn logreg rf svm,0.370787,0.099986,logreg,89,11
+B_asymptotic,50,5,dtree knn logreg rf svm,0.292135,-0.029989,svm,89,11
+A_truth_at_n,50,5,gb knn logreg rf svm,0.285714,0.106242,logreg,91,9
+B_asymptotic,50,5,gb knn logreg rf svm,0.219780,-0.040543,gb,91,9
+A_truth_at_n,50,6,dtree gb knn logreg rf svm,0.274725,0.114736,logreg,91,9
+B_asymptotic,50,6,dtree gb knn logreg rf svm,0.197802,-0.033055,gb,91,9
+A_truth_at_n,100,2,dtree gb,0.840000,0.028296,gb,100,0
+B_asymptotic,100,2,dtree gb,0.840000,-0.124675,gb,100,0
+A_truth_at_n,100,2,dtree knn,0.800000,0.024520,knn,100,0
+B_asymptotic,100,2,dtree knn,0.200000,-0.064246,dtree,100,0
+A_truth_at_n,100,2,dtree logreg,0.950000,0.021231,logreg,100,0
+B_asymptotic,100,2,dtree logreg,0.950000,-0.042561,logreg,100,0
+A_truth_at_n,100,2,dtree rf,0.930000,0.020956,rf,100,0
+B_asymptotic,100,2,dtree rf,0.930000,-0.098744,rf,100,0
+A_truth_at_n,100,2,dtree svm,0.950000,0.024037,svm,100,0
+B_asymptotic,100,2,dtree svm,0.950000,-0.069826,svm,100,0
+A_truth_at_n,100,2,gb knn,0.622449,0.033059,gb,98,2
+B_asymptotic,100,2,gb knn,0.622449,-0.088135,gb,98,2
+A_truth_at_n,100,2,gb logreg,0.797980,0.029572,logreg,99,1
+B_asymptotic,100,2,gb logreg,0.202020,-0.047933,gb,99,1
+A_truth_at_n,100,2,gb rf,0.604167,0.029949,rf,96,4
+B_asymptotic,100,2,gb rf,0.395833,-0.100570,gb,96,4
+A_truth_at_n,100,2,gb svm,0.762887,0.036313,svm,97,3
+B_asymptotic,100,2,gb svm,0.237113,-0.068601,gb,97,3
+A_truth_at_n,100,2,knn logreg,0.830000,0.027985,logreg,100,0
+B_asymptotic,100,2,knn logreg,0.830000,-0.032831,logreg,100,0
+A_truth_at_n,100,2,knn rf,0.730000,0.027734,rf,100,0
+B_asymptotic,100,2,knn rf,0.730000,-0.076603,rf,100,0
+A_truth_at_n,100,2,knn svm,0.919192,0.019610,svm,99,1
+B_asymptotic,100,2,knn svm,0.919192,-0.069210,svm,99,1
+A_truth_at_n,100,2,logreg rf,0.731959,0.035318,logreg,97,3
+B_asymptotic,100,2,logreg rf,0.268041,-0.038947,rf,97,3
+A_truth_at_n,100,2,logreg svm,0.567010,0.038360,logreg,97,3
+B_asymptotic,100,2,logreg svm,0.432990,-0.034080,svm,97,3
+A_truth_at_n,100,2,rf svm,0.676768,0.032519,svm,99,1
+B_asymptotic,100,2,rf svm,0.676768,-0.066365,svm,99,1
+A_truth_at_n,100,3,dtree gb knn,0.591837,0.046163,gb,98,2
+B_asymptotic,100,3,dtree gb knn,0.591837,-0.079821,gb,98,2
+A_truth_at_n,100,3,dtree gb logreg,0.757576,0.038775,logreg,99,1
+B_asymptotic,100,3,dtree gb logreg,0.191919,-0.042901,gb,99,1
+A_truth_at_n,100,3,dtree gb rf,0.541667,0.042219,rf,96,4
+B_asymptotic,100,3,dtree gb rf,0.395833,-0.091002,gb,96,4
+A_truth_at_n,100,3,dtree gb svm,0.717172,0.044269,svm,99,1
+B_asymptotic,100,3,dtree gb svm,0.232323,-0.063862,gb,99,1
+A_truth_at_n,100,3,dtree knn logreg,0.820000,0.033442,logreg,100,0
+B_asymptotic,100,3,dtree knn logreg,0.820000,-0.031054,logreg,100,0
+A_truth_at_n,100,3,dtree knn rf,0.700000,0.036960,rf,100,0
+B_asymptotic,100,3,dtree knn rf,0.700000,-0.070453,rf,100,0
+A_truth_at_n,100,3,dtree knn svm,0.898990,0.028175,svm,99,1
+B_asymptotic,100,3,dtree knn svm,0.898990,-0.064743,svm,99,1
+A_truth_at_n,100,3,dtree logreg rf,0.711340,0.042438,logreg,97,3
+B_asymptotic,100,3,dtree logreg rf,0.247423,-0.034804,rf,97,3
+A_truth_at_n,100,3,dtree logreg svm,0.546392,0.042635,logreg,97,3
+B_asymptotic,100,3,dtree logreg svm,0.432990,-0.031891,svm,97,3
+A_truth_at_n,100,3,dtree rf svm,0.666667,0.040225,svm,99,1
+B_asymptotic,100,3,dtree rf svm,0.666667,-0.060671,svm,99,1
+A_truth_at_n,100,3,gb knn logreg,0.666667,0.041891,logreg,99,1
+B_asymptotic,100,3,gb knn logreg,0.202020,-0.037223,gb,99,1
+A_truth_at_n,100,3,gb knn rf,0.453608,0.040565,rf,97,3
+B_asymptotic,100,3,gb knn rf,0.350515,-0.079419,gb,97,3
+A_truth_at_n,100,3,gb knn svm,0.704082,0.039180,svm,98,2
+B_asymptotic,100,3,gb knn svm,0.234694,-0.064398,gb,98,2
+A_truth_at_n,100,3,gb logreg rf,0.638298,0.043505,logreg,94,6
+B_asymptotic,100,3,gb logreg rf,0.159574,-0.041768,gb,94,6
+A_truth_at_n,100,3,gb logreg svm,0.510204,0.047507,logreg,98,2
+B_asymptotic,100,3,gb logreg svm,0.112245,-0.033608,gb,98,2
+A_truth_at_n,100,3,gb rf svm,0.597938,0.043263,svm,97,3
+B_asymptotic,100,3,gb rf svm,0.185567,-0.064184,gb,97,3
+A_truth_at_n,100,3,knn logreg rf,0.701031,0.040678,logreg,97,3
+B_asymptotic,100,3,knn logreg rf,0.226804,-0.032081,rf,97,3
+A_truth_at_n,100,3,knn logreg svm,0.556701,0.040789,logreg,97,3
+B_asymptotic,100,3,knn logreg svm,0.412371,-0.031377,svm,97,3
+A_truth_at_n,100,3,knn rf svm,0.656566,0.034688,svm,99,1
+B_asymptotic,100,3,knn rf svm,0.656566,-0.063343,svm,99,1
+A_truth_at_n,100,3,logreg rf svm,0.526316,0.046299,logreg,95,5
+B_asymptotic,100,3,logreg rf svm,0.336842,-0.031026,svm,95,5
+A_truth_at_n,100,4,dtree gb knn logreg,0.656566,0.047533,logreg,99,1
+B_asymptotic,100,4,dtree gb knn logreg,0.191919,-0.034482,gb,99,1
+A_truth_at_n,100,4,dtree gb knn rf,0.422680,0.050076,rf,97,3
+B_asymptotic,100,4,dtree gb knn rf,0.350515,-0.073078,gb,97,3
+A_truth_at_n,100,4,dtree gb knn svm,0.686869,0.046296,svm,99,1
+B_asymptotic,100,4,dtree gb knn svm,0.232323,-0.061248,gb,99,1
+A_truth_at_n,100,4,dtree gb logreg rf,0.617021,0.050852,logreg,94,6
+B_asymptotic,100,4,dtree gb logreg rf,0.159574,-0.037492,gb,94,6
+A_truth_at_n,100,4,dtree gb logreg svm,0.489796,0.051739,logreg,98,2
+B_asymptotic,100,4,dtree gb logreg svm,0.112245,-0.031441,gb,98,2
+A_truth_at_n,100,4,dtree gb rf svm,0.587629,0.051128,svm,97,3
+B_asymptotic,100,4,dtree gb rf svm,0.185567,-0.058373,gb,97,3
+A_truth_at_n,100,4,dtree knn logreg rf,0.690722,0.045289,logreg,97,3
+B_asymptotic,100,4,dtree knn logreg rf,0.226804,-0.030347,rf,97,3
+A_truth_at_n,100,4,dtree knn logreg svm,0.546392,0.043966,logreg,97,3
+B_asymptotic,100,4,dtree knn logreg svm,0.412371,-0.030160,svm,97,3
+A_truth_at_n,100,4,dtree knn rf svm,0.646465,0.041876,svm,99,1
+B_asymptotic,100,4,dtree knn rf svm,0.646465,-0.058628,svm,99,1
+A_truth_at_n,100,4,dtree logreg rf svm,0.515789,0.050082,logreg,95,5
+B_asymptotic,100,4,dtree logreg rf svm,0.336842,-0.028763,svm,95,5
+A_truth_at_n,100,4,gb knn logreg rf,0.606383,0.049036,logreg,94,6
+B_asymptotic,100,4,gb knn logreg rf,0.159574,-0.034683,gb,94,6
+A_truth_at_n,100,4,gb knn logreg svm,0.500000,0.049911,logreg,98,2
+B_asymptotic,100,4,gb knn logreg svm,0.112245,-0.030932,gb,98,2
+A_truth_at_n,100,4,gb knn rf svm,0.587629,0.044465,svm,97,3
+B_asymptotic,100,4,gb knn rf svm,0.185567,-0.062311,gb,97,3
+A_truth_at_n,100,4,gb logreg rf svm,0.479167,0.052698,logreg,96,4
+B_asymptotic,100,4,gb logreg rf svm,0.114583,-0.031732,gb,96,4
+A_truth_at_n,100,4,knn logreg rf svm,0.526316,0.047526,logreg,95,5
+B_asymptotic,100,4,knn logreg rf svm,0.326316,-0.029114,svm,95,5
+A_truth_at_n,100,5,dtree gb knn logreg rf,0.595745,0.053794,logreg,94,6
+B_asymptotic,100,5,dtree gb knn logreg rf,0.159574,-0.032893,gb,94,6
+A_truth_at_n,100,5,dtree gb knn logreg svm,0.489796,0.053056,logreg,98,2
+B_asymptotic,100,5,dtree gb knn logreg svm,0.112245,-0.029727,gb,98,2
+A_truth_at_n,100,5,dtree gb knn rf svm,0.577320,0.051801,svm,97,3
+B_asymptotic,100,5,dtree gb knn rf svm,0.185567,-0.057499,gb,97,3
+A_truth_at_n,100,5,dtree gb logreg rf svm,0.468750,0.056442,logreg,96,4
+B_asymptotic,100,5,dtree gb logreg rf svm,0.114583,-0.029493,gb,96,4
+A_truth_at_n,100,5,dtree knn logreg rf svm,0.515789,0.050770,logreg,95,5
+B_asymptotic,100,5,dtree knn logreg rf svm,0.326316,-0.027871,svm,95,5
+A_truth_at_n,100,5,gb knn logreg rf svm,0.479167,0.053913,logreg,96,4
+B_asymptotic,100,5,gb knn logreg rf svm,0.114583,-0.029840,gb,96,4
+A_truth_at_n,100,6,dtree gb knn logreg rf svm,0.468750,0.057122,logreg,96,4
+B_asymptotic,100,6,dtree gb knn logreg rf svm,0.114583,-0.028610,gb,96,4
+A_truth_at_n,200,2,dtree gb,1.000000,0.013785,gb,100,0
+B_asymptotic,200,2,dtree gb,1.000000,-0.105570,gb,100,0
+A_truth_at_n,200,2,dtree knn,0.870000,0.013074,knn,100,0
+B_asymptotic,200,2,dtree knn,0.130000,-0.058370,dtree,100,0
+A_truth_at_n,200,2,dtree logreg,1.000000,0.019881,logreg,100,0
+B_asymptotic,200,2,dtree logreg,1.000000,-0.013980,logreg,100,0
+A_truth_at_n,200,2,dtree rf,1.000000,0.008470,rf,100,0
+B_asymptotic,200,2,dtree rf,1.000000,-0.081494,rf,100,0
+A_truth_at_n,200,2,dtree svm,1.000000,0.008762,svm,100,0
+B_asymptotic,200,2,dtree svm,1.000000,-0.052712,svm,100,0
+A_truth_at_n,200,2,gb knn,0.790000,0.027863,gb,100,0
+B_asymptotic,200,2,gb knn,0.790000,-0.079039,gb,100,0
+A_truth_at_n,200,2,gb logreg,0.850000,0.029753,logreg,100,0
+B_asymptotic,200,2,gb logreg,0.150000,-0.016932,gb,100,0
+A_truth_at_n,200,2,gb rf,0.540000,0.026840,rf,100,0
+B_asymptotic,200,2,gb rf,0.460000,-0.076643,gb,100,0
+A_truth_at_n,200,2,gb svm,0.710000,0.027025,svm,100,0
+B_asymptotic,200,2,gb svm,0.290000,-0.051235,gb,100,0
+A_truth_at_n,200,2,knn logreg,0.950000,0.024210,logreg,100,0
+B_asymptotic,200,2,knn logreg,0.950000,-0.010960,logreg,100,0
+A_truth_at_n,200,2,knn rf,0.868687,0.017689,rf,99,1
+B_asymptotic,200,2,knn rf,0.868687,-0.068347,rf,99,1
+A_truth_at_n,200,2,knn svm,0.990000,0.009916,svm,100,0
+B_asymptotic,200,2,knn svm,0.990000,-0.051544,svm,100,0
+A_truth_at_n,200,2,logreg rf,0.860000,0.027711,logreg,100,0
+B_asymptotic,200,2,logreg rf,0.140000,-0.014005,rf,100,0
+A_truth_at_n,200,2,logreg svm,0.387755,0.032276,svm,98,2
+B_asymptotic,200,2,logreg svm,0.387755,-0.012292,svm,98,2
+A_truth_at_n,200,2,rf svm,0.740000,0.021965,svm,100,0
+B_asymptotic,200,2,rf svm,0.740000,-0.046916,svm,100,0
+A_truth_at_n,200,3,dtree gb knn,0.790000,0.027863,gb,100,0
+B_asymptotic,200,3,dtree gb knn,0.790000,-0.079039,gb,100,0
+A_truth_at_n,200,3,dtree gb logreg,0.850000,0.029753,logreg,100,0
+B_asymptotic,200,3,dtree gb logreg,0.150000,-0.016932,gb,100,0
+A_truth_at_n,200,3,dtree gb rf,0.540000,0.026840,rf,100,0
+B_asymptotic,200,3,dtree gb rf,0.460000,-0.076643,gb,100,0
+A_truth_at_n,200,3,dtree gb svm,0.710000,0.027025,svm,100,0
+B_asymptotic,200,3,dtree gb svm,0.290000,-0.051235,gb,100,0
+A_truth_at_n,200,3,dtree knn logreg,0.950000,0.024210,logreg,100,0
+B_asymptotic,200,3,dtree knn logreg,0.950000,-0.010960,logreg,100,0
+A_truth_at_n,200,3,dtree knn rf,0.868687,0.017689,rf,99,1
+B_asymptotic,200,3,dtree knn rf,0.868687,-0.068347,rf,99,1
+A_truth_at_n,200,3,dtree knn svm,0.990000,0.009916,svm,100,0
+B_asymptotic,200,3,dtree knn svm,0.990000,-0.051544,svm,100,0
+A_truth_at_n,200,3,dtree logreg rf,0.860000,0.027711,logreg,100,0
+B_asymptotic,200,3,dtree logreg rf,0.140000,-0.014005,rf,100,0
+A_truth_at_n,200,3,dtree logreg svm,0.387755,0.032276,svm,98,2
+B_asymptotic,200,3,dtree logreg svm,0.387755,-0.012292,svm,98,2
+A_truth_at_n,200,3,dtree rf svm,0.740000,0.021965,svm,100,0
+B_asymptotic,200,3,dtree rf svm,0.740000,-0.046916,svm,100,0
+A_truth_at_n,200,3,gb knn logreg,0.810000,0.033159,logreg,100,0
+B_asymptotic,200,3,gb knn logreg,0.150000,-0.014574,gb,100,0
+A_truth_at_n,200,3,gb knn rf,0.484848,0.032253,rf,99,1
+B_asymptotic,200,3,gb knn rf,0.424242,-0.067461,gb,99,1
+A_truth_at_n,200,3,gb knn svm,0.710000,0.027025,svm,100,0
+B_asymptotic,200,3,gb knn svm,0.290000,-0.051235,gb,100,0
+A_truth_at_n,200,3,gb logreg rf,0.800000,0.032391,logreg,100,0
+B_asymptotic,200,3,gb logreg rf,0.090000,-0.015336,gb,100,0
+A_truth_at_n,200,3,gb logreg svm,0.336735,0.037028,svm,98,2
+B_asymptotic,200,3,gb logreg svm,0.081633,-0.013111,gb,98,2
+A_truth_at_n,200,3,gb rf svm,0.610000,0.031715,svm,100,0
+B_asymptotic,200,3,gb rf svm,0.230000,-0.047630,gb,100,0
+A_truth_at_n,200,3,knn logreg rf,0.830000,0.030910,logreg,100,0
+B_asymptotic,200,3,knn logreg rf,0.130000,-0.011292,rf,100,0
+A_truth_at_n,200,3,knn logreg svm,0.387755,0.032276,svm,98,2
+B_asymptotic,200,3,knn logreg svm,0.387755,-0.012292,svm,98,2
+A_truth_at_n,200,3,knn rf svm,0.740000,0.022514,svm,100,0
+B_asymptotic,200,3,knn rf svm,0.740000,-0.046068,svm,100,0
+A_truth_at_n,200,3,logreg rf svm,0.336735,0.036242,svm,98,2
+B_asymptotic,200,3,logreg rf svm,0.336735,-0.012642,svm,98,2
+A_truth_at_n,200,4,dtree gb knn logreg,0.810000,0.033159,logreg,100,0
+B_asymptotic,200,4,dtree gb knn logreg,0.150000,-0.014574,gb,100,0
+A_truth_at_n,200,4,dtree gb knn rf,0.484848,0.032253,rf,99,1
+B_asymptotic,200,4,dtree gb knn rf,0.424242,-0.067461,gb,99,1
+A_truth_at_n,200,4,dtree gb knn svm,0.710000,0.027025,svm,100,0
+B_asymptotic,200,4,dtree gb knn svm,0.290000,-0.051235,gb,100,0
+A_truth_at_n,200,4,dtree gb logreg rf,0.800000,0.032391,logreg,100,0
+B_asymptotic,200,4,dtree gb logreg rf,0.090000,-0.015336,gb,100,0
+A_truth_at_n,200,4,dtree gb logreg svm,0.336735,0.037028,svm,98,2
+B_asymptotic,200,4,dtree gb logreg svm,0.081633,-0.013111,gb,98,2
+A_truth_at_n,200,4,dtree gb rf svm,0.610000,0.031715,svm,100,0
+B_asymptotic,200,4,dtree gb rf svm,0.230000,-0.047630,gb,100,0
+A_truth_at_n,200,4,dtree knn logreg rf,0.830000,0.030910,logreg,100,0
+B_asymptotic,200,4,dtree knn logreg rf,0.130000,-0.011292,rf,100,0
+A_truth_at_n,200,4,dtree knn logreg svm,0.387755,0.032276,svm,98,2
+B_asymptotic,200,4,dtree knn logreg svm,0.387755,-0.012292,svm,98,2
+A_truth_at_n,200,4,dtree knn rf svm,0.740000,0.022514,svm,100,0
+B_asymptotic,200,4,dtree knn rf svm,0.740000,-0.046068,svm,100,0
+A_truth_at_n,200,4,dtree logreg rf svm,0.336735,0.036242,svm,98,2
+B_asymptotic,200,4,dtree logreg rf svm,0.336735,-0.012642,svm,98,2
+A_truth_at_n,200,4,gb knn logreg rf,0.780000,0.034666,logreg,100,0
+B_asymptotic,200,4,gb knn logreg rf,0.090000,-0.013285,gb,100,0
+A_truth_at_n,200,4,gb knn logreg svm,0.336735,0.037028,svm,98,2
+B_asymptotic,200,4,gb knn logreg svm,0.081633,-0.013111,gb,98,2
+A_truth_at_n,200,4,gb knn rf svm,0.610000,0.031715,svm,100,0
+B_asymptotic,200,4,gb knn rf svm,0.230000,-0.047630,gb,100,0
+A_truth_at_n,200,4,gb logreg rf svm,0.316327,0.038887,svm,98,2
+B_asymptotic,200,4,gb logreg rf svm,0.061224,-0.012951,gb,98,2
+A_truth_at_n,200,4,knn logreg rf svm,0.336735,0.036242,svm,98,2
+B_asymptotic,200,4,knn logreg rf svm,0.336735,-0.012642,svm,98,2
+A_truth_at_n,200,5,dtree gb knn logreg rf,0.780000,0.034666,logreg,100,0
+B_asymptotic,200,5,dtree gb knn logreg rf,0.090000,-0.013285,gb,100,0
+A_truth_at_n,200,5,dtree gb knn logreg svm,0.336735,0.037028,svm,98,2
+B_asymptotic,200,5,dtree gb knn logreg svm,0.081633,-0.013111,gb,98,2
+A_truth_at_n,200,5,dtree gb knn rf svm,0.610000,0.031715,svm,100,0
+B_asymptotic,200,5,dtree gb knn rf svm,0.230000,-0.047630,gb,100,0
+A_truth_at_n,200,5,dtree gb logreg rf svm,0.316327,0.038887,svm,98,2
+B_asymptotic,200,5,dtree gb logreg rf svm,0.061224,-0.012951,gb,98,2
+A_truth_at_n,200,5,dtree knn logreg rf svm,0.336735,0.036242,svm,98,2
+B_asymptotic,200,5,dtree knn logreg rf svm,0.336735,-0.012642,svm,98,2
+A_truth_at_n,200,5,gb knn logreg rf svm,0.316327,0.038887,svm,98,2
+B_asymptotic,200,5,gb knn logreg rf svm,0.061224,-0.012951,gb,98,2
+A_truth_at_n,200,6,dtree gb knn logreg rf svm,0.316327,0.038887,svm,98,2
+B_asymptotic,200,6,dtree gb knn logreg rf svm,0.061224,-0.012951,gb,98,2
+A_truth_at_n,500,2,dtree gb,1.000000,0.007588,gb,100,0
+B_asymptotic,500,2,dtree gb,1.000000,-0.071959,gb,100,0
+A_truth_at_n,500,2,dtree knn,0.910000,0.009250,knn,100,0
+B_asymptotic,500,2,dtree knn,0.090000,-0.037245,dtree,100,0
+A_truth_at_n,500,2,dtree logreg,1.000000,0.010255,logreg,100,0
+B_asymptotic,500,2,dtree logreg,1.000000,-0.004987,logreg,100,0
+A_truth_at_n,500,2,dtree rf,1.000000,0.010288,rf,100,0
+B_asymptotic,500,2,dtree rf,1.000000,-0.049556,rf,100,0
+A_truth_at_n,500,2,dtree svm,1.000000,0.006230,svm,100,0
+B_asymptotic,500,2,dtree svm,1.000000,-0.024464,svm,100,0
+A_truth_at_n,500,2,gb knn,0.980000,0.009187,gb,100,0
+B_asymptotic,500,2,gb knn,0.980000,-0.069578,gb,100,0
+A_truth_at_n,500,2,gb logreg,0.760000,0.017265,logreg,100,0
+B_asymptotic,500,2,gb logreg,0.240000,-0.013411,gb,100,0
+A_truth_at_n,500,2,gb rf,0.550000,0.017106,gb,100,0
+B_asymptotic,500,2,gb rf,0.550000,-0.053575,gb,100,0
+A_truth_at_n,500,2,gb svm,0.900000,0.009914,svm,100,0
+B_asymptotic,500,2,gb svm,0.100000,-0.025666,gb,100,0
+A_truth_at_n,500,2,knn logreg,1.000000,0.010255,logreg,100,0
+B_asymptotic,500,2,knn logreg,1.000000,-0.004987,logreg,100,0
+A_truth_at_n,500,2,knn rf,0.990000,0.010882,rf,100,0
+B_asymptotic,500,2,knn rf,0.990000,-0.048768,rf,100,0
+A_truth_at_n,500,2,knn svm,1.000000,0.006230,svm,100,0
+B_asymptotic,500,2,knn svm,1.000000,-0.024464,svm,100,0
+A_truth_at_n,500,2,logreg rf,0.830000,0.015864,logreg,100,0
+B_asymptotic,500,2,logreg rf,0.170000,-0.006960,rf,100,0
+A_truth_at_n,500,2,logreg svm,0.630000,0.015491,svm,100,0
+B_asymptotic,500,2,logreg svm,0.630000,-0.009486,svm,100,0
+A_truth_at_n,500,2,rf svm,0.909091,0.010275,svm,99,1
+B_asymptotic,500,2,rf svm,0.909091,-0.023069,svm,99,1
+A_truth_at_n,500,3,dtree gb knn,0.980000,0.009187,gb,100,0
+B_asymptotic,500,3,dtree gb knn,0.980000,-0.069578,gb,100,0
+A_truth_at_n,500,3,dtree gb logreg,0.760000,0.017265,logreg,100,0
+B_asymptotic,500,3,dtree gb logreg,0.240000,-0.013411,gb,100,0
+A_truth_at_n,500,3,dtree gb rf,0.550000,0.017106,gb,100,0
+B_asymptotic,500,3,dtree gb rf,0.550000,-0.053575,gb,100,0
+A_truth_at_n,500,3,dtree gb svm,0.900000,0.009914,svm,100,0
+B_asymptotic,500,3,dtree gb svm,0.100000,-0.025666,gb,100,0
+A_truth_at_n,500,3,dtree knn logreg,1.000000,0.010255,logreg,100,0
+B_asymptotic,500,3,dtree knn logreg,1.000000,-0.004987,logreg,100,0
+A_truth_at_n,500,3,dtree knn rf,0.990000,0.010882,rf,100,0
+B_asymptotic,500,3,dtree knn rf,0.990000,-0.048768,rf,100,0
+A_truth_at_n,500,3,dtree knn svm,1.000000,0.006230,svm,100,0
+B_asymptotic,500,3,dtree knn svm,1.000000,-0.024464,svm,100,0
+A_truth_at_n,500,3,dtree logreg rf,0.830000,0.015864,logreg,100,0
+B_asymptotic,500,3,dtree logreg rf,0.170000,-0.006960,rf,100,0
+A_truth_at_n,500,3,dtree logreg svm,0.630000,0.015491,svm,100,0
+B_asymptotic,500,3,dtree logreg svm,0.630000,-0.009486,svm,100,0
+A_truth_at_n,500,3,dtree rf svm,0.909091,0.010275,svm,99,1
+B_asymptotic,500,3,dtree rf svm,0.909091,-0.023069,svm,99,1
+A_truth_at_n,500,3,gb knn logreg,0.760000,0.017265,logreg,100,0
+B_asymptotic,500,3,gb knn logreg,0.240000,-0.013411,gb,100,0
+A_truth_at_n,500,3,gb knn rf,0.550000,0.017699,gb,100,0
+B_asymptotic,500,3,gb knn rf,0.550000,-0.052787,gb,100,0
+A_truth_at_n,500,3,gb knn svm,0.900000,0.009914,svm,100,0
+B_asymptotic,500,3,gb knn svm,0.100000,-0.025666,gb,100,0
+A_truth_at_n,500,3,gb logreg rf,0.690000,0.020189,logreg,100,0
+B_asymptotic,500,3,gb logreg rf,0.190000,-0.012623,gb,100,0
+A_truth_at_n,500,3,gb logreg svm,0.580000,0.017841,svm,100,0
+B_asymptotic,500,3,gb logreg svm,0.070000,-0.010865,gb,100,0
+A_truth_at_n,500,3,gb rf svm,0.858586,0.011952,svm,99,1
+B_asymptotic,500,3,gb rf svm,0.070707,-0.024258,gb,99,1
+A_truth_at_n,500,3,knn logreg rf,0.830000,0.015864,logreg,100,0
+B_asymptotic,500,3,knn logreg rf,0.170000,-0.006960,rf,100,0
+A_truth_at_n,500,3,knn logreg svm,0.630000,0.015491,svm,100,0
+B_asymptotic,500,3,knn logreg svm,0.630000,-0.009486,svm,100,0
+A_truth_at_n,500,3,knn rf svm,0.909091,0.010275,svm,99,1
+B_asymptotic,500,3,knn rf svm,0.909091,-0.023069,svm,99,1
+A_truth_at_n,500,3,logreg rf svm,0.610000,0.017576,svm,100,0
+B_asymptotic,500,3,logreg rf svm,0.610000,-0.009322,svm,100,0
+A_truth_at_n,500,4,dtree gb knn logreg,0.760000,0.017265,logreg,100,0
+B_asymptotic,500,4,dtree gb knn logreg,0.240000,-0.013411,gb,100,0
+A_truth_at_n,500,4,dtree gb knn rf,0.550000,0.017699,gb,100,0
+B_asymptotic,500,4,dtree gb knn rf,0.550000,-0.052787,gb,100,0
+A_truth_at_n,500,4,dtree gb knn svm,0.900000,0.009914,svm,100,0
+B_asymptotic,500,4,dtree gb knn svm,0.100000,-0.025666,gb,100,0
+A_truth_at_n,500,4,dtree gb logreg rf,0.690000,0.020189,logreg,100,0
+B_asymptotic,500,4,dtree gb logreg rf,0.190000,-0.012623,gb,100,0
+A_truth_at_n,500,4,dtree gb logreg svm,0.580000,0.017841,svm,100,0
+B_asymptotic,500,4,dtree gb logreg svm,0.070000,-0.010865,gb,100,0
+A_truth_at_n,500,4,dtree gb rf svm,0.858586,0.011952,svm,99,1
+B_asymptotic,500,4,dtree gb rf svm,0.070707,-0.024258,gb,99,1
+A_truth_at_n,500,4,dtree knn logreg rf,0.830000,0.015864,logreg,100,0
+B_asymptotic,500,4,dtree knn logreg rf,0.170000,-0.006960,rf,100,0
+A_truth_at_n,500,4,dtree knn logreg svm,0.630000,0.015491,svm,100,0
+B_asymptotic,500,4,dtree knn logreg svm,0.630000,-0.009486,svm,100,0
+A_truth_at_n,500,4,dtree knn rf svm,0.909091,0.010275,svm,99,1
+B_asymptotic,500,4,dtree knn rf svm,0.909091,-0.023069,svm,99,1
+A_truth_at_n,500,4,dtree logreg rf svm,0.610000,0.017576,svm,100,0
+B_asymptotic,500,4,dtree logreg rf svm,0.610000,-0.009322,svm,100,0
+A_truth_at_n,500,4,gb knn logreg rf,0.690000,0.020189,logreg,100,0
+B_asymptotic,500,4,gb knn logreg rf,0.190000,-0.012623,gb,100,0
+A_truth_at_n,500,4,gb knn logreg svm,0.580000,0.017841,svm,100,0
+B_asymptotic,500,4,gb knn logreg svm,0.070000,-0.010865,gb,100,0
+A_truth_at_n,500,4,gb knn rf svm,0.858586,0.011952,svm,99,1
+B_asymptotic,500,4,gb knn rf svm,0.070707,-0.024258,gb,99,1
+A_truth_at_n,500,4,gb logreg rf svm,0.570000,0.019127,svm,100,0
+B_asymptotic,500,4,gb logreg rf svm,0.050000,-0.010368,gb,100,0
+A_truth_at_n,500,4,knn logreg rf svm,0.610000,0.017576,svm,100,0
+B_asymptotic,500,4,knn logreg rf svm,0.610000,-0.009322,svm,100,0
+A_truth_at_n,500,5,dtree gb knn logreg rf,0.690000,0.020189,logreg,100,0
+B_asymptotic,500,5,dtree gb knn logreg rf,0.190000,-0.012623,gb,100,0
+A_truth_at_n,500,5,dtree gb knn logreg svm,0.580000,0.017841,svm,100,0
+B_asymptotic,500,5,dtree gb knn logreg svm,0.070000,-0.010865,gb,100,0
+A_truth_at_n,500,5,dtree gb knn rf svm,0.858586,0.011952,svm,99,1
+B_asymptotic,500,5,dtree gb knn rf svm,0.070707,-0.024258,gb,99,1
+A_truth_at_n,500,5,dtree gb logreg rf svm,0.570000,0.019127,svm,100,0
+B_asymptotic,500,5,dtree gb logreg rf svm,0.050000,-0.010368,gb,100,0
+A_truth_at_n,500,5,dtree knn logreg rf svm,0.610000,0.017576,svm,100,0
+B_asymptotic,500,5,dtree knn logreg rf svm,0.610000,-0.009322,svm,100,0
+A_truth_at_n,500,5,gb knn logreg rf svm,0.570000,0.019127,svm,100,0
+B_asymptotic,500,5,gb knn logreg rf svm,0.050000,-0.010368,gb,100,0
+A_truth_at_n,500,6,dtree gb knn logreg rf svm,0.570000,0.019127,svm,100,0
+B_asymptotic,500,6,dtree gb knn logreg rf svm,0.050000,-0.010368,gb,100,0
+A_truth_at_n,1000,2,dtree gb,1.000000,0.011287,gb,100,0
+B_asymptotic,1000,2,dtree gb,1.000000,-0.043648,gb,100,0
+A_truth_at_n,1000,2,dtree knn,0.930000,0.013579,knn,100,0
+B_asymptotic,1000,2,dtree knn,0.070000,-0.016144,dtree,100,0
+A_truth_at_n,1000,2,dtree logreg,1.000000,0.013325,logreg,100,0
+B_asymptotic,1000,2,dtree logreg,1.000000,0.005356,logreg,100,0
+A_truth_at_n,1000,2,dtree rf,1.000000,0.010220,rf,100,0
+B_asymptotic,1000,2,dtree rf,1.000000,-0.031132,rf,100,0
+A_truth_at_n,1000,2,dtree svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,2,dtree svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,2,gb knn,1.000000,0.011287,gb,100,0
+B_asymptotic,1000,2,gb knn,1.000000,-0.043648,gb,100,0
+A_truth_at_n,1000,2,gb logreg,0.500000,0.018902,gb,100,0
+B_asymptotic,1000,2,gb logreg,0.500000,-0.012550,gb,100,0
+A_truth_at_n,1000,2,gb rf,0.800000,0.014075,gb,100,0
+B_asymptotic,1000,2,gb rf,0.800000,-0.038143,gb,100,0
+A_truth_at_n,1000,2,gb svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,2,gb svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,2,knn logreg,1.000000,0.013325,logreg,100,0
+B_asymptotic,1000,2,knn logreg,1.000000,0.005356,logreg,100,0
+A_truth_at_n,1000,2,knn rf,1.000000,0.010220,rf,100,0
+B_asymptotic,1000,2,knn rf,1.000000,-0.031132,rf,100,0
+A_truth_at_n,1000,2,knn svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,2,knn svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,2,logreg rf,0.720000,0.017950,logreg,100,0
+B_asymptotic,1000,2,logreg rf,0.280000,0.000634,rf,100,0
+A_truth_at_n,1000,2,logreg svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,2,logreg svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,2,rf svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,2,rf svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,3,dtree gb knn,1.000000,0.011287,gb,100,0
+B_asymptotic,1000,3,dtree gb knn,1.000000,-0.043648,gb,100,0
+A_truth_at_n,1000,3,dtree gb logreg,0.500000,0.018902,gb,100,0
+B_asymptotic,1000,3,dtree gb logreg,0.500000,-0.012550,gb,100,0
+A_truth_at_n,1000,3,dtree gb rf,0.800000,0.014075,gb,100,0
+B_asymptotic,1000,3,dtree gb rf,0.800000,-0.038143,gb,100,0
+A_truth_at_n,1000,3,dtree gb svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,3,dtree gb svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,3,dtree knn logreg,1.000000,0.013325,logreg,100,0
+B_asymptotic,1000,3,dtree knn logreg,1.000000,0.005356,logreg,100,0
+A_truth_at_n,1000,3,dtree knn rf,1.000000,0.010220,rf,100,0
+B_asymptotic,1000,3,dtree knn rf,1.000000,-0.031132,rf,100,0
+A_truth_at_n,1000,3,dtree knn svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,3,dtree knn svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,3,dtree logreg rf,0.720000,0.017950,logreg,100,0
+B_asymptotic,1000,3,dtree logreg rf,0.280000,0.000634,rf,100,0
+A_truth_at_n,1000,3,dtree logreg svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,3,dtree logreg svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,3,dtree rf svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,3,dtree rf svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,3,gb knn logreg,0.500000,0.018902,gb,100,0
+B_asymptotic,1000,3,gb knn logreg,0.500000,-0.012550,gb,100,0
+A_truth_at_n,1000,3,gb knn rf,0.800000,0.014075,gb,100,0
+B_asymptotic,1000,3,gb knn rf,0.800000,-0.038143,gb,100,0
+A_truth_at_n,1000,3,gb knn svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,3,gb knn svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,3,gb logreg rf,0.420000,0.020011,gb,100,0
+B_asymptotic,1000,3,gb logreg rf,0.420000,-0.010688,gb,100,0
+A_truth_at_n,1000,3,gb logreg svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,3,gb logreg svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,3,gb rf svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,3,gb rf svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,3,knn logreg rf,0.720000,0.017950,logreg,100,0
+B_asymptotic,1000,3,knn logreg rf,0.280000,0.000634,rf,100,0
+A_truth_at_n,1000,3,knn logreg svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,3,knn logreg svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,3,knn rf svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,3,knn rf svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,3,logreg rf svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,3,logreg rf svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,4,dtree gb knn logreg,0.500000,0.018902,gb,100,0
+B_asymptotic,1000,4,dtree gb knn logreg,0.500000,-0.012550,gb,100,0
+A_truth_at_n,1000,4,dtree gb knn rf,0.800000,0.014075,gb,100,0
+B_asymptotic,1000,4,dtree gb knn rf,0.800000,-0.038143,gb,100,0
+A_truth_at_n,1000,4,dtree gb knn svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,4,dtree gb knn svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,4,dtree gb logreg rf,0.420000,0.020011,gb,100,0
+B_asymptotic,1000,4,dtree gb logreg rf,0.420000,-0.010688,gb,100,0
+A_truth_at_n,1000,4,dtree gb logreg svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,4,dtree gb logreg svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,4,dtree gb rf svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,4,dtree gb rf svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,4,dtree knn logreg rf,0.720000,0.017950,logreg,100,0
+B_asymptotic,1000,4,dtree knn logreg rf,0.280000,0.000634,rf,100,0
+A_truth_at_n,1000,4,dtree knn logreg svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,4,dtree knn logreg svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,4,dtree knn rf svm,1.000000,0.014663,svm,100,0
+B_asymptotic,1000,4,dtree knn rf svm,1.000000,0.002504,svm,100,0
+A_truth_at_n,1000,4,dtree logreg rf svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,4,dtree logreg rf svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,4,gb knn logreg rf,0.420000,0.020011,gb,100,0
+B_asymptotic,1000,4,gb knn logreg rf,0.420000,-0.010688,gb,100,0
+A_truth_at_n,1000,4,gb knn logreg svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,4,gb knn logreg svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,4,gb knn rf svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,4,gb knn rf svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,4,gb logreg rf svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,4,gb logreg rf svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,4,knn logreg rf svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,4,knn logreg rf svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,5,dtree gb knn logreg rf,0.420000,0.020011,gb,100,0
+B_asymptotic,1000,5,dtree gb knn logreg rf,0.420000,-0.010688,gb,100,0
+A_truth_at_n,1000,5,dtree gb knn logreg svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,5,dtree gb knn logreg svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,5,dtree gb knn rf svm,0.970000,0.015377,svm,100,0
+B_asymptotic,1000,5,dtree gb knn rf svm,0.030000,0.001934,gb,100,0
+A_truth_at_n,1000,5,dtree gb logreg rf svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,5,dtree gb logreg rf svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,5,dtree knn logreg rf svm,0.890000,0.017923,svm,100,0
+B_asymptotic,1000,5,dtree knn logreg rf svm,0.890000,0.006224,svm,100,0
+A_truth_at_n,1000,5,gb knn logreg rf svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,5,gb knn logreg rf svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,1000,6,dtree gb knn logreg rf svm,0.880000,0.018169,svm,100,0
+B_asymptotic,1000,6,dtree gb knn logreg rf svm,0.010000,0.006043,gb,100,0
+A_truth_at_n,2000,2,dtree gb,1.000000,0.013014,gb,100,0
+B_asymptotic,2000,2,dtree gb,1.000000,-0.023555,gb,100,0
+A_truth_at_n,2000,2,dtree knn,0.880000,0.013242,knn,100,0
+B_asymptotic,2000,2,dtree knn,0.120000,-0.004656,dtree,100,0
+A_truth_at_n,2000,2,dtree logreg,1.000000,0.012440,logreg,100,0
+B_asymptotic,2000,2,dtree logreg,1.000000,0.009089,logreg,100,0
+A_truth_at_n,2000,2,dtree rf,1.000000,0.011957,rf,100,0
+B_asymptotic,2000,2,dtree rf,1.000000,-0.014573,rf,100,0
+A_truth_at_n,2000,2,dtree svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,2,dtree svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,2,gb knn,1.000000,0.013014,gb,100,0
+B_asymptotic,2000,2,gb knn,1.000000,-0.023555,gb,100,0
+A_truth_at_n,2000,2,gb logreg,0.910000,0.015028,gb,100,0
+B_asymptotic,2000,2,gb logreg,0.910000,-0.018551,gb,100,0
+A_truth_at_n,2000,2,gb rf,0.970000,0.013435,gb,100,0
+B_asymptotic,2000,2,gb rf,0.970000,-0.022833,gb,100,0
+A_truth_at_n,2000,2,gb svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,2,gb svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,2,knn logreg,1.000000,0.012440,logreg,100,0
+B_asymptotic,2000,2,knn logreg,1.000000,0.009089,logreg,100,0
+A_truth_at_n,2000,2,knn rf,1.000000,0.011957,rf,100,0
+B_asymptotic,2000,2,knn rf,1.000000,-0.014573,rf,100,0
+A_truth_at_n,2000,2,knn svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,2,knn svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,2,logreg rf,0.620000,0.016094,rf,100,0
+B_asymptotic,2000,2,logreg rf,0.620000,-0.001628,rf,100,0
+A_truth_at_n,2000,2,logreg svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,2,logreg svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,2,rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,2,rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,3,dtree gb knn,1.000000,0.013014,gb,100,0
+B_asymptotic,2000,3,dtree gb knn,1.000000,-0.023555,gb,100,0
+A_truth_at_n,2000,3,dtree gb logreg,0.910000,0.015028,gb,100,0
+B_asymptotic,2000,3,dtree gb logreg,0.910000,-0.018551,gb,100,0
+A_truth_at_n,2000,3,dtree gb rf,0.970000,0.013435,gb,100,0
+B_asymptotic,2000,3,dtree gb rf,0.970000,-0.022833,gb,100,0
+A_truth_at_n,2000,3,dtree gb svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,3,dtree gb svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,3,dtree knn logreg,1.000000,0.012440,logreg,100,0
+B_asymptotic,2000,3,dtree knn logreg,1.000000,0.009089,logreg,100,0
+A_truth_at_n,2000,3,dtree knn rf,1.000000,0.011957,rf,100,0
+B_asymptotic,2000,3,dtree knn rf,1.000000,-0.014573,rf,100,0
+A_truth_at_n,2000,3,dtree knn svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,3,dtree knn svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,3,dtree logreg rf,0.620000,0.016094,rf,100,0
+B_asymptotic,2000,3,dtree logreg rf,0.620000,-0.001628,rf,100,0
+A_truth_at_n,2000,3,dtree logreg svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,3,dtree logreg svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,3,dtree rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,3,dtree rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,3,gb knn logreg,0.910000,0.015028,gb,100,0
+B_asymptotic,2000,3,gb knn logreg,0.910000,-0.018551,gb,100,0
+A_truth_at_n,2000,3,gb knn rf,0.970000,0.013435,gb,100,0
+B_asymptotic,2000,3,gb knn rf,0.970000,-0.022833,gb,100,0
+A_truth_at_n,2000,3,gb knn svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,3,gb knn svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,3,gb logreg rf,0.900000,0.015148,gb,100,0
+B_asymptotic,2000,3,gb logreg rf,0.900000,-0.018563,gb,100,0
+A_truth_at_n,2000,3,gb logreg svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,3,gb logreg svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,3,gb rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,3,gb rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,3,knn logreg rf,0.620000,0.016094,rf,100,0
+B_asymptotic,2000,3,knn logreg rf,0.620000,-0.001628,rf,100,0
+A_truth_at_n,2000,3,knn logreg svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,3,knn logreg svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,3,knn rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,3,knn rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,3,logreg rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,3,logreg rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,4,dtree gb knn logreg,0.910000,0.015028,gb,100,0
+B_asymptotic,2000,4,dtree gb knn logreg,0.910000,-0.018551,gb,100,0
+A_truth_at_n,2000,4,dtree gb knn rf,0.970000,0.013435,gb,100,0
+B_asymptotic,2000,4,dtree gb knn rf,0.970000,-0.022833,gb,100,0
+A_truth_at_n,2000,4,dtree gb knn svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,4,dtree gb knn svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,4,dtree gb logreg rf,0.900000,0.015148,gb,100,0
+B_asymptotic,2000,4,dtree gb logreg rf,0.900000,-0.018563,gb,100,0
+A_truth_at_n,2000,4,dtree gb logreg svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,4,dtree gb logreg svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,4,dtree gb rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,4,dtree gb rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,4,dtree knn logreg rf,0.620000,0.016094,rf,100,0
+B_asymptotic,2000,4,dtree knn logreg rf,0.620000,-0.001628,rf,100,0
+A_truth_at_n,2000,4,dtree knn logreg svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,4,dtree knn logreg svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,4,dtree knn rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,4,dtree knn rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,4,dtree logreg rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,4,dtree logreg rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,4,gb knn logreg rf,0.900000,0.015148,gb,100,0
+B_asymptotic,2000,4,gb knn logreg rf,0.900000,-0.018563,gb,100,0
+A_truth_at_n,2000,4,gb knn logreg svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,4,gb knn logreg svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,4,gb knn rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,4,gb knn rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,4,gb logreg rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,4,gb logreg rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,4,knn logreg rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,4,knn logreg rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,5,dtree gb knn logreg rf,0.900000,0.015148,gb,100,0
+B_asymptotic,2000,5,dtree gb knn logreg rf,0.900000,-0.018563,gb,100,0
+A_truth_at_n,2000,5,dtree gb knn logreg svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,5,dtree gb knn logreg svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,5,dtree gb knn rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,5,dtree gb knn rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,5,dtree gb logreg rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,5,dtree gb logreg rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,5,dtree knn logreg rf svm,1.000000,0.014905,svm,100,0
+B_asymptotic,2000,5,dtree knn logreg rf svm,1.000000,0.013679,svm,100,0
+A_truth_at_n,2000,5,gb knn logreg rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,5,gb knn logreg rf svm,0.020000,0.013268,gb,100,0
+A_truth_at_n,2000,6,dtree gb knn logreg rf svm,0.980000,0.015200,svm,100,0
+B_asymptotic,2000,6,dtree gb knn logreg rf svm,0.020000,0.013268,gb,100,0
