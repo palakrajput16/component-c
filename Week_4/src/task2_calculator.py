@@ -10,15 +10,17 @@ and the average power is reported at each sample size, with the smallest
 sample size at which it reaches 0.80. Repeated for the low-prevalence
 datasets (bank_marketing, diabetes130, kick) and for the rest.
 
-Input layout (Group 5's repository rk4500/CSIT332-Component-B):
-    <results_dir>/<dataset_id>/results_<dataset_id>.csv
-    <results_dir>/<dataset_id>/truth_<dataset_id>.csv
+Input: Group 5's results, in either layout
+    <results_dir>/results_<dataset_id>.csv               (our Week_4/data copy, the default)
+    <results_dir>/<dataset_id>/results_<dataset_id>.csv  (Group 5's repository)
+and the matching truth_<dataset_id>.csv.
 
 Run (from any folder):
+    python task2_calculator.py
     python task2_calculator.py --results-dir /path/to/CSIT332-Component-B/results
 Options:
     --datasets a b c   (default: the seven datasets named in Step 4)
-    --out-dir DIR      (default: ../data)
+    --out-dir DIR      (default: ../Results)
     --jobs N           processes (default: 1 per dataset, up to CPU count)
 
 Rules (same as Week 3):
@@ -80,14 +82,21 @@ def nb_p(d, ratio=RATIO):
     return float(2 * stats.t.sf(abs(t), j - 1))
 
 
+def find_file(results_dir, ds, kind):
+    base = Path(results_dir)
+    for p in (base / f"{kind}_{ds}.csv", base / ds / f"{kind}_{ds}.csv"):
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"no {kind}_{ds}.csv under {base} or {base / ds}")
+
+
 def load_dataset(results_dir, ds):
-    base = Path(results_dir) / ds
-    res = pd.read_csv(base / f"results_{ds}.csv")
+    res = pd.read_csv(find_file(results_dir, ds, "results"))
     need = {"protocol_id", "n_sub", "replicate_id", "classifier_id",
             "repeat_id", "fold_id", "auc"}
     if need - set(res.columns):
         raise ValueError(f"{ds}: results file missing {sorted(need - set(res.columns))}")
-    truth = pd.read_csv(base / f"truth_{ds}.csv", dtype={"n_sub": str})
+    truth = pd.read_csv(find_file(results_dir, ds, "truth"), dtype={"n_sub": str})
     tru = {(str(r.n_sub).strip(), r.classifier_id): r.true_auc for r in truth.itertuples()}
     return res, tru
 
@@ -203,9 +212,9 @@ def plot(tab, label, path, title):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--results-dir", required=True)
+    ap.add_argument("--results-dir", default=str(HERE.parent / "data"))
     ap.add_argument("--datasets", nargs="+", default=DEFAULT_DATASETS)
-    ap.add_argument("--out-dir", default=str(HERE.parent / "data"))
+    ap.add_argument("--out-dir", default=str(HERE.parent / "Results"))
     ap.add_argument("--jobs", type=int, default=0)
     a = ap.parse_args()
     out = Path(a.out_dir)

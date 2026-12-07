@@ -49,11 +49,11 @@ How often the better model comes first, averaged over the seven datasets:
 | | 0.02 to 0.05 | 0.61 | 0.68 | 0.75 | 0.81 | 0.89 | 0.94 |
 | | 0.05 to 0.10 | 0.72 | 0.80 | 0.88 | 0.97 | 0.99 | 1.00 |
 | | 0.10 or more | 0.85 | 0.99 | 0.98 | 0.98 | 0.99 | 1.00 |
-| repcv5x10 | under 0.01 | 0.50 | 0.51 | 0.54 | 0.60 | — | — |
-| | 0.01 to 0.02 | 0.59 | 0.57 | 0.61 | 0.73 | — | — |
-| | 0.02 to 0.05 | 0.63 | 0.70 | 0.78 | 0.84 | — | — |
-| | 0.05 to 0.10 | 0.76 | 0.84 | 0.92 | 0.98 | — | — |
-| | 0.10 or more | 0.88 | 1.00 | 0.99 | 0.99 | — | — |
+| repcv5x10 | under 0.01 | 0.50 | 0.51 | 0.54 | 0.60 | not run | not run |
+| | 0.01 to 0.02 | 0.59 | 0.57 | 0.61 | 0.73 | not run | not run |
+| | 0.02 to 0.05 | 0.63 | 0.70 | 0.78 | 0.84 | not run | not run |
+| | 0.05 to 0.10 | 0.76 | 0.84 | 0.92 | 0.98 | not run | not run |
+| | 0.10 or more | 0.88 | 1.00 | 0.99 | 0.99 | not run | not run |
 
 **Checking our work.** The Step 4 instructions gave an example row for the 0.02 to 0.05 group. Our row matches it exactly, for every sample size and all three methods.
 

@@ -1,11 +1,11 @@
 """
 Component C (Group 4) - Step 4, Task 4: map the published papers onto the calculator.
 
-Inputs (in ../data by default):
-  audit_merged.csv                Component D's 107-paper table
-  task3_logistic_coefficients.csv Task 3 fit per protocol:
+Inputs:
+  ../data/audit_merged.csv                   Component D's 107-paper table
+  ../Results/task3_logistic_coefficients.csv Task 3 fit per protocol:
         P(correct order) = logistic(b0 + b1*gap + b2*ln(n) + b3*gap*ln(n))
-  task2_calculator_table.csv      Task 2 pooled power table (used for the
+  ../Results/task2_calculator_table.csv      Task 2 pooled power table (used for the
                                   Nadeau-Bengio power of k-fold papers)
 
 Rules (from the Step 4 sheet):
@@ -29,7 +29,8 @@ Decisions not in the sheet (flagged in the flags column):
     on the grid. For gaps <= 0 the [0,0.01) group is used.
 Headline: share of mapped papers judged unreliable, with a Wilson 95% interval.
 
-Run:  python task4_map_papers.py [--data-dir DIR] [--out-dir DIR]
+Run Task 2 and Task 3 first, then:
+      python task4_map_papers.py [--data-dir DIR] [--results-dir DIR] [--out-dir DIR]
 """
 import argparse
 from pathlib import Path
@@ -81,15 +82,17 @@ def wilson(k, n, z=1.959964):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default=str(HERE.parent / "data"))
-    ap.add_argument("--out-dir", default=str(HERE.parent / "results"))
+    ap.add_argument("--results-dir", default=str(HERE.parent / "Results"),
+                    help="where the Task 2 and Task 3 outputs are")
+    ap.add_argument("--out-dir", default=str(HERE.parent / "Results"))
     a = ap.parse_args()
-    d, out = Path(a.data_dir), Path(a.out_dir)
+    d, r, out = Path(a.data_dir), Path(a.results_dir), Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
 
     papers = pd.read_csv(d / "audit_merged.csv")
-    cf = pd.read_csv(d / "task3_logistic_coefficients.csv")
+    cf = pd.read_csv(r / "task3_logistic_coefficients.csv")
     coefs = {p: dict(zip(g.term, g.coef)) for p, g in cf.groupby("protocol_id")}
-    calc = pd.read_csv(d / "task2_calculator_table.csv")
+    calc = pd.read_csv(r / "task2_calculator_table.csv")
 
     rows = []
     for r in papers.itertuples(index=False):
