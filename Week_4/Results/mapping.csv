@@ -1,0 +1,108 @@
+paper_id,sample_size,protocol,observed_gap,estimated_reliability,verdict,flags,n_used,nb_power_kfold,reliable_at_0.70,reliable_at_0.80,reliable_at_0.90,protocol_reported,year,test_comparison,doi
+1,100.0,split80,0.036,0.5794,unreliable,,100.0,,N,N,N,holdout,2022,N,10.1371/journal.pone.0276116
+2,11884.0,cv5,0.031,0.9121,reliable,n_above_range,2000.0,0.2581,Y,Y,Y,kfold,2022,N,10.3390/s22072517
+3,780.0,split80,,,indeterminate,runner_up_score_not_numeric,,,,,,holdout,2021,N,10.1186/s12967-021-02990-4
+4,75.0,split80,0.01,0.4816,unreliable,,75.0,,N,N,N,holdout,2021,N,10.5468/ogs.20248
+5,1385.0,cv5,,,indeterminate,runner_up_score_not_numeric,,,,,,kfold,2023,Y,10.7717/peerj.16485
+6,6844.0,cv5,,,indeterminate,runner_up_score_not_numeric,,,,,,kfold,2021,N,10.1038/s41598-021-83020-7
+7,1100.0,split80,,,indeterminate,runner_up_score_not_numeric,,,,,,holdout,2022,N,10.1016/j.apjon.2022.100128
+8,334.0,split80,0.0372,0.7018,unreliable,,334.0,,Y,N,N,holdout,2020,N,10.1155/2020/3431290
+9,7858.0,split80,0.145,0.997,reliable,n_above_range,2000.0,,Y,Y,Y,holdout,2021,N,10.2147/ijgm.s289671
+10,7422.0,split80,0.019,0.7158,unreliable,n_above_range,2000.0,,Y,N,N,holdout,2025,N,10.1002/clc.70124
+11,9894.0,split80,0.057,0.9163,reliable,n_above_range,2000.0,,Y,Y,Y,holdout,2021,N,10.1038/s41598-021-02198-y
+12,922.0,split80,0.01,0.6041,unreliable,,922.0,,N,N,N,holdout,2025,N,10.1038/s41598-025-31023-z
+13,164.0,split80,,,indeterminate,gap_metric=accuracy,,,,,,holdout,2023,N,10.3748/wjg.v29.i24.3855
+14,388.0,split80,0.01,0.5625,unreliable,,388.0,,N,N,N,holdout,2021,N,10.1007/s10143-020-01453-6
+15,7108.0,split80,,,indeterminate,gap_metric=other,,,,,,holdout,2025,N,10.1186/s12888-025-07182-8
+16,961.0,split80,0.005,0.5668,unreliable,,961.0,,N,N,N,holdout,2023,Y,10.1371/journal.pone.0290141
+17,8527.0,cv5,0.019,0.8273,reliable,n_above_range,2000.0,0.0692,Y,Y,N,kfold,2023,N,10.1080/0886022x.2023.2212790
+18,143043.0,cv5,0.006,0.6748,unreliable,n_above_range,2000.0,0.0268,N,N,N,kfold,2022,N,10.3389/fcvm.2022.1025705
+19,5112.0,split80,0.003,0.5757,unreliable,n_above_range,2000.0,,N,N,N,holdout,2024,N,10.3346/jkms.2024.39.e53
+20,2525.0,split80,0.013,0.6664,unreliable,n_above_range,2000.0,,N,N,N,holdout,2026,N,10.1038/s41598-025-34952-x
+21,3468.0,cv5,0.0453,0.963,reliable,n_above_range,2000.0,0.2581,Y,Y,Y,kfold,2024,N,10.62347/krel8138
+22,189617.0,split80,0.01,0.6401,unreliable,n_above_range,2000.0,,N,N,N,holdout,2025,N,10.1038/s41598-025-85121-z
+23,558.0,split80,0.007,0.5598,unreliable,,558.0,,N,N,N,holdout,2025,N,10.1186/s12872-025-04928-w
+24,22005.0,split80,0.028,0.781,unreliable,n_above_range,2000.0,,Y,N,N,holdout,2024,N,10.3389/fmed.2024.1407354
+25,651.0,split80,0.004,0.5448,unreliable,,651.0,,N,N,N,holdout,2024,N,10.1186/s12872-024-03883-2
+26,807.0,split80,0.019,0.6624,unreliable,,807.0,,N,N,N,holdout,2025,N,10.3389/fneur.2025.1608341
+27,381.0,,,,indeterminate,runner_up_score_not_numeric; protocol=bootstrap,,,,,,bootstrap,2024,N,10.1186/s12911-024-02635-8
+28,8027.0,,,,indeterminate,protocol=other,,,,,,other,2023,N,10.1093/humrep/dead034
+29,1526.0,cv5,0.01,0.7141,unreliable,,1526.0,,Y,N,N,nested_cv,2020,N,10.3389/fneur.2020.580957
+30,3075.0,split80,0.003,0.5757,unreliable,n_above_range,2000.0,,N,N,N,holdout,2023,Y,10.7759/cureus.40773
+31,5075.0,,,,indeterminate,protocol=external,,,,,,external,2021,Y,10.1097/cce.0000000000000515
+32,3687.0,split80,0.001,0.5567,unreliable,n_above_range,2000.0,,N,N,N,holdout,2023,N,10.3389/fneur.2023.1234046
+33,10757.0,split80,0.04,0.8501,reliable,n_above_range,2000.0,,Y,Y,N,holdout,2019,N,10.1002/ehf2.12419
+34,8599.0,split80,0.001,0.5567,unreliable,n_above_range,2000.0,,N,N,N,holdout,2022,Y,10.1186/s13040-022-00309-7
+35,4644.0,split80,0.004,0.5851,unreliable,n_above_range,2000.0,,N,N,N,holdout,2024,N,10.3389/fendo.2024.1345573
+36,38853.0,split80,0.01,0.6401,unreliable,n_above_range,2000.0,,N,N,N,holdout,2023,N,10.1161/jaha.123.030508
+37,7533.0,,,,indeterminate,protocol=external,,,,,,external,2025,Y,10.1097/cm9.0000000000003433
+38,236684.0,,,,indeterminate,protocol=other,,,,,,other,2020,Y,10.2196/16850
+39,1013.0,,,,indeterminate,runner_up_score_not_numeric; protocol=external,,,,,,external,2025,N,10.3389/fonc.2025.1588817
+40,8277.0,cv5,0.023,0.8611,reliable,n_above_range,2000.0,0.2581,Y,Y,N,kfold,2025,Y,10.1186/s12889-025-22419-7
+41,26525.0,split80,0.01,0.6401,unreliable,n_above_range,2000.0,,N,N,N,holdout,2019,Y,10.1001/jamanetworkopen.2019.15997
+42,1464.0,,,,indeterminate,protocol=external,,,,,,external,2020,N,10.1186/s41512-020-00075-2
+43,,cv5,,,indeterminate,sample_size_not_numeric,,,,,,kfold,2020,N,10.1177/1460458219894494
+44,490.0,split80,0.005,0.5411,unreliable,,490.0,,N,N,N,holdout,2022,N,10.1186/s12911-022-02057-4
+45,2798.0,split80,0.024,0.7535,unreliable,n_above_range,2000.0,,Y,N,N,holdout,2022,N,10.2196/38082
+46,307.0,split80,0.01,0.5511,unreliable,,307.0,,N,N,N,holdout,2022,N,10.1080/26895293.2022.2125448
+47,7000.0,split80,0.0261,0.7682,unreliable,n_above_range,2000.0,,Y,N,N,holdout,2020,N,10.1155/2020/4168340
+48,3661932.0,split80,0.0,0.5472,unreliable,gap_not_positive; n_above_range,2000.0,,N,N,N,holdout,2020,N,10.1136/bmj.m3919
+49,3597.0,,,,indeterminate,winner_score_not_numeric; runner_up_score_not_numeric; protocol=external,,,,,,external,2021,N,10.1038/s41746-021-00456-x
+50,923759.0,split80,0.005,0.5945,unreliable,n_above_range,2000.0,,N,N,N,holdout,2022,N,10.2196/29982
+51,1634.0,,,,indeterminate,protocol=other,,,,,,other,2022,N,10.3389/fcvm.2022.847206
+52,12608.0,,,,indeterminate,protocol=other,,,,,,other,2022,N,10.1016/j.ijcard.2022.07.035
+53,622.0,,,,indeterminate,protocol=external,,,,,,external,2020,N,10.1038/s41467-020-18684-2
+54,6762.0,,,,indeterminate,runner_up_score_not_numeric; protocol=other,,,,,,other,2020,N,10.1016/j.jclinepi.2020.03.002
+55,345.0,,,,indeterminate,protocol=external,,,,,,external,2022,N,10.1038/s41598-022-20724-4
+56,354.0,cv5,0.1,0.9848,reliable,power_interpolated,354.0,0.2259,Y,Y,Y,kfold,2023,Y,10.3390/diagnostics13213380
+57,768.0,cv5,0.0269,0.8316,reliable,power_interpolated,768.0,0.126,Y,Y,N,kfold,2025,N,10.1038/s41598-025-87767-1
+58,4743.0,cv5,0.0517,0.9752,reliable,n_above_range,2000.0,0.7803,Y,Y,Y,kfold,2025,N,10.2196/70621
+59,768.0,split80,0.03,0.7302,unreliable,,768.0,,Y,N,N,holdout,2026,N,10.1016/j.array.2026.101031
+60,768.0,split80,0.1014,0.9597,reliable,,768.0,,Y,Y,Y,holdout,2025,N,10.3126/joetp.v6i1.87829
+61,520.0,split80,,,indeterminate,runner_up_score_not_numeric,,,,,,holdout,2023,N,10.1007/s11042-023-15165-8
+62,5613.0,split80,0.003,0.5757,unreliable,n_above_range,2000.0,,N,N,N,holdout,2022,N,10.1186/s12911-022-01775-z
+63,1313.0,split80,0.007,0.5957,unreliable,,1313.0,,N,N,N,holdout,2025,Y,10.1038/s41598-025-22363-x
+64,1190.0,cv5,0.03,0.8801,reliable,power_interpolated,1190.0,0.1809,Y,Y,N,kfold,2025,N,10.1186/s12872-025-04627-6
+65,5264.0,cv5,0.0004,0.5914,unreliable,n_above_range,2000.0,0.0268,N,N,N,kfold,2023,N,10.1186/s12911-023-02167-7
+66,5371.0,cv5,-0.01,0.5851,unreliable,gap_not_positive; n_above_range,2000.0,0.0268,N,N,N,kfold,2025,Y,10.3390/healthcare13111223
+67,2584.0,cv5,0.004,0.646,unreliable,n_above_range,2000.0,0.0268,N,N,N,kfold,2025,N,10.3389/fmed.2025.1689480
+68,4686.0,split80,0.004,0.5851,unreliable,n_above_range,2000.0,,N,N,N,holdout,2025,N,10.1186/s12879-025-11949-5
+69,18388.0,cv5,0.179,1.0,reliable,n_above_range,2000.0,0.7886,Y,Y,Y,kfold,2024,Y,10.1007/s12012-024-09843-8
+70,299.0,split80,0.014,0.5718,unreliable,,299.0,,N,N,N,holdout,2020,N,10.1186/s12911-020-1023-5
+71,2458.0,split80,0.017,0.6998,unreliable,n_above_range,2000.0,,N,N,N,holdout,2021,Y,10.3389/fcvm.2021.712035
+72,3240.0,split80,0.007,0.613,unreliable,n_above_range,2000.0,,N,N,N,holdout,2023,N,10.1186/s12872-023-03451-2
+73,2346.0,split80,0.022,0.7388,unreliable,n_above_range,2000.0,,Y,N,N,holdout,2024,N,10.1080/0886022x.2024.2438858
+74,1897.0,split80,0.003,0.5739,unreliable,,1897.0,,N,N,N,holdout,2024,N,10.3390/life14111437
+75,21802.0,,,,indeterminate,protocol=external,,,,,,external,2024,Y,10.1002/ehf2.14796
+76,673.0,split80,,,indeterminate,gap_metric=other,,,,,,holdout,2024,N,10.1038/s41598-024-83481-6
+77,199.0,split80,0.019,0.5718,unreliable,,199.0,,N,N,N,holdout,2024,N,10.3389/fimmu.2024.1445618
+78,218.0,split80,0.01,0.5343,unreliable,,218.0,,N,N,N,holdout,2024,N,10.1038/s41598-024-64734-w
+79,3000.0,split80,0.0331,0.8129,reliable,n_above_range,2000.0,,Y,Y,N,holdout,2024,N,10.1038/s41598-024-75898-w
+80,306939.0,split80,-0.0001,0.5472,unreliable,gap_not_positive; n_above_range,2000.0,,N,N,N,holdout,2024,N,10.3390/jcdd11120396
+81,1209.0,split80,0.01,0.6169,unreliable,,1209.0,,N,N,N,holdout,2024,N,10.1016/j.isci.2024.110843
+82,6371.0,split80,0.01,0.6401,unreliable,n_above_range,2000.0,,N,N,N,holdout,2024,N,10.2196/51255
+83,933.0,split80,0.036,0.7791,unreliable,,933.0,,Y,N,N,holdout,2024,N,10.1097/cce.0000000000001188
+84,4647.0,split80,0.001,0.5567,unreliable,n_above_range,2000.0,,N,N,N,holdout,2024,N,10.1186/s12933-024-02503-9
+85,570.0,,,,indeterminate,protocol=external,,,,,,external,2024,N,10.3389/fcvm.2024.1402503
+86,12750.0,split80,0.01,0.6401,unreliable,n_above_range,2000.0,,N,N,N,holdout,2024,N,10.1186/s12911-024-02583-3
+87,1179.0,,,,indeterminate,gap_metric=accuracy; runner_up_score_not_numeric; protocol=other,,,,,,other,2024,Y,10.3390/jpm14080816
+88,253362.0,split80,0.033,0.8123,reliable,n_above_range,2000.0,,Y,Y,N,holdout,2024,N,10.1007/s12672-024-01676-9
+89,8183.0,split80,0.0,0.5472,unreliable,gap_not_positive; n_above_range,2000.0,,N,N,N,holdout,2024,N,10.1093/oons/kvae011
+90,7389.0,cv5,,,indeterminate,gap_metric=accuracy,,,,,,kfold,2024,N,10.3390/jcdd11070207
+91,11046.0,,,,indeterminate,protocol=external,,,,,,external,2024,Y,10.1016/j.isci.2024.109542
+92,173.0,,,,indeterminate,protocol=other,,,,,,other,2024,N,10.1038/s41598-024-78498-w
+93,858.0,split80,,,indeterminate,gap_metric=accuracy,,,,,,holdout,2024,N,10.1016/j.mex.2024.102653
+94,2155.0,split80,0.01,0.6401,unreliable,n_above_range,2000.0,,N,N,N,holdout,2025,N,10.21037/jtd-2025-264
+95,9744.0,split80,0.02,0.7236,unreliable,n_above_range,2000.0,,Y,N,N,holdout,2025,N,10.3389/fmed.2025.1620687
+96,19454.0,split80,0.056,0.9133,reliable,n_above_range,2000.0,,Y,Y,Y,holdout,2024,N,10.7717/peerj.17098
+97,26798.0,split80,,,indeterminate,gap_metric=accuracy,,,,,,holdout,2025,N,10.3389/fpubh.2025.1555697
+98,2454.0,split80,0.0,0.5472,unreliable,gap_not_positive; n_above_range,2000.0,,N,N,N,holdout,2025,N,10.2196/73765
+99,474.0,split80,0.01,0.5723,unreliable,,474.0,,N,N,N,holdout,2023,N,10.1177/23259671231206180
+100,332.0,split80,0.029,0.6598,unreliable,,332.0,,N,N,N,holdout,2024,N,10.3389/fcvm.2024.1308017
+101,199.0,split80,0.0283,0.6141,unreliable,,199.0,,N,N,N,holdout,2023,N,10.3389/fnagi.2023.1180351
+102,688.0,split80,0.005,0.5541,unreliable,,688.0,,N,N,N,holdout,2025,N,10.3389/fsurg.2025.1628956
+103,236.0,cv5,0.009,0.5944,unreliable,power_interpolated,236.0,0.0198,N,N,N,kfold,2024,Y,10.3389/fonc.2024.1400109
+104,158.0,split80,0.068,0.7414,unreliable,,158.0,,Y,N,N,holdout,2024,N,10.1038/s41598-024-62963-7
+105,342.0,split80,0.004,0.5213,unreliable,,342.0,,N,N,N,holdout,2023,N,10.1186/s12911-023-02377-z
+106,1006.0,split80,0.01,0.6082,unreliable,,1006.0,,N,N,N,holdout,2025,N,10.1186/s12911-025-03082-9
+107,1278.0,cv5,,,indeterminate,gap_metric=accuracy,,,,,,kfold,2023,N,10.1186/s12911-023-02232-1

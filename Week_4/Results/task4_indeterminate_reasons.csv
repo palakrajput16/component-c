@@ -1,0 +1,9 @@
+reason,papers
+runner_up_score_not_numeric,10
+protocol=external,10
+protocol=other,7
+gap_metric=accuracy,6
+gap_metric=other,2
+protocol=bootstrap,1
+sample_size_not_numeric,1
+winner_score_not_numeric,1
