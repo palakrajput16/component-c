@@ -1,0 +1,15 @@
+dataset_id,protocol_id,n_sub,replicate_id,status,reason,folds_used,mean_c1,mean_c2,mean_c3,winner,observed_tie,winner_correct,kendall_tau,optimism,p_value,mean_diff_better_minus_worse,power_result,power_note
+edge,cv5,100,1,used,,5.0,0.8640000000000001,0.8219999999999998,0.754,c1,,1.0,1.0,0.014000000000000123,3.0390450569391773e-05,0.042000000000000016,correct,
+edge,cv5,100,2,used,,5.0,0.82,0.82,0.754,c1,c1 c2,0.0,0.816496580927726,-0.030000000000000027,0.9999999999999962,2.2204460492503132e-17,none,
+edge,cv5,100,3,used,,5.0,0.788,0.8379999999999999,0.754,c2,,0.0,0.33333333333333337,0.017999999999999905,9.349274639994531e-05,-0.04999999999999993,sign_error,
+edge,cv5,100,4,used,folds [2] excluded (missing/unusable AUC),4.0,0.8624999999999999,0.82,0.7525,c1,,1.0,1.0,0.012499999999999956,0.0004433435383120832,0.04250000000000001,correct,
+edge,cv5,100,5,used,folds [1] excluded (missing/unusable AUC),4.0,0.865,0.8225,0.755,c1,,1.0,1.0,0.015000000000000013,0.0004433435383120832,0.04250000000000001,correct,
+edge,cv5,100,6,used,"folds [2, 3, 4, 5] excluded (missing/unusable AUC)",1.0,0.86,0.82,0.75,c1,,1.0,1.0,0.010000000000000009,,,not_tested,only 1 fold pair(s)
+edge,cv5,100,7,dropped,no fold has a usable AUC for every classifier,0.0,,,,,,,,,,,,
+edge,cv5,100,8,dropped,missing classifier(s) ['c3'],,,,,,,,,,,,,
+edge,cv5,100,9,dropped,missing classifier(s) ['c3']; unexpected classifier(s) ['c4'],,,,,,,,,,,,,
+edge,cv5,100,10,dropped,duplicate row(s) c2 fold 3,,,,,,,,,,,,,
+edge,cv5,100,11,dropped,unexpected fold_id(s) c1 fold 6,,,,,,,,,,,,,
+edge,cv5,100,12,dropped,missing fold row(s) c2 [4]; classifiers do not have the same set of folds,,,,,,,,,,,,,
+edge,cv5,100,13,used,,5.0,0.852,0.8219999999999998,0.754,c1,,1.0,1.0,0.0020000000000000018,,,not_tested,fold differences have zero variance
+edge_truthtie,cv5,100,1,used,,5.0,0.8640000000000001,0.8219999999999998,0.754,c1,,,0.816496580927726,0.014000000000000123,,,not_defined,

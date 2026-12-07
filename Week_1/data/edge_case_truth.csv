@@ -1,0 +1,7 @@
+dataset_id,classifier_id,true_auc
+edge,c1,0.85
+edge,c2,0.82
+edge,c3,0.76
+edge_truthtie,c1,0.85
+edge_truthtie,c2,0.85
+edge_truthtie,c3,0.76

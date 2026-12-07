@@ -1,0 +1,3 @@
+dataset_id,protocol_id,n_sub,true_best,truth_tie,replicates_total,replicates_used,replicates_dropped,dropped_replicate_ids,observed_winner_ties,winner_correct_rate,mean_kendall_tau,mean_optimism,power_pair,power_pair_problem,power_replicates_tested,power_replicates_not_tested,power,sign_error_rate,no_detection_rate
+edge,cv5,100,c1,False,13,7,6,7 8 9 10 11 12,1,0.7142857142857143,0.8785471306087228,0.005928571428571426,c1 > c2,,5,2,0.6,0.2,0.2
+edge_truthtie,cv5,100,c1 c2,True,1,1,0,,0,,0.816496580927726,0.014000000000000123,c1 vs c2,c1 and c2 have tied true AUCs,0,0,,,
