@@ -1,11 +1,14 @@
 """
-Component C - Week 2 statistics code (Tasks 1 and 3 in one file)
+Component C - Week 2 statistics code (Tasks 1 and 3)
+
+task2_compare_truth.py also imports the functions from this file, so all
+three tasks use the same tie rule and the same invalid-fold rule.
 
 Reads reference_truth.csv and reference_results.csv from ../data and works
 out, for each sample size (n_sub = 50, 100, 200 and 500):
 
 1. winner_correct_rate - how often the classifier with the highest mean
-   AUC is the best classifier according to the truth file
+   AUC is the best classifier according to the truth
 2. mean_kendall_tau - how close the observed ranking of classifiers is to
    the true ranking
 3. mean_optimism - how much the winning classifier's cross-validated score
@@ -15,26 +18,45 @@ out, for each sample size (n_sub = 50, 100, 200 and 500):
    error)
 
 The truth file has an n_sub column. For each classifier there is a true AUC
-at each sample size, and one row where n_sub is the word "asymptotic" (the
-value with abundant data). Task 1 uses the asymptotic value. Task 3 uses the
-value at each sample size.
+at each sample size, and one row where n_sub is the word "asymptotic".
+All four numbers above change depending on which truth we use, so we work
+every one of them out both ways:
+    Version A - truth at that sample size
+    Version B - asymptotic truth (this is what Week 1 used)
+
+Changes after the Week 2 feedback
+---------------------------------
+1. Ties: if two or more classifiers have exactly the same top mean AUC,
+   there is no winner for that replicate. We now leave it out of
+   winner-correct and optimism and count how many we left out. Before, we
+   counted a tie as incorrect, which pulled the winner-correct rate down.
+   Tau and power don't need a winner, so they still use the replicate.
+
+2. Invalid folds: if any classifier in a replicate has a bad fold, we now
+   drop the whole replicate (for every classifier) and count it. Before,
+   we averaged over the folds that were left, which meant comparing a
+   classifier with 3 folds against one with 5. A fold is bad if it is
+   missing, the fold number isn't 1-5, the auc is blank or not between
+   0 and 1, or the same fold shows up twice with different auc values.
+   (If the same row is just repeated with the same value, we keep one.)
+   None of the reference replicates have a bad fold, but real data will.
+
+3. Both truths: Version A and Version B for all four quantities, not just
+   winner-correct and optimism.
 
 How to run (from any folder):
 
     python compute_statistics.py            runs Task 1 and Task 3
-    python compute_statistics.py task1      Task 1: Week 1 definitions
-                                            (asymptotic truth) on the
-                                            reference files
-    python compute_statistics.py task3      Task 3: power for a close pair
-                                            and a wide-gap pair
+    python compute_statistics.py task1      Task 1 only
+    python compute_statistics.py task3      Task 3 only
 
 Everything is read from and saved to the data folder next to this one.
-Tie rules, fold cleaning, tau and optimism are the same as Week 1, see
-Edge_Cases.pdf.
 """
 
 import sys
+import warnings
 from pathlib import Path
+
 import pandas as pd
 from scipy.stats import kendalltau, ttest_rel
 
@@ -42,13 +64,14 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 TRUTH_PATH = DATA_DIR / "reference_truth.csv"
 RESULTS_PATH = DATA_DIR / "reference_results.csv"
 EXPECTED_FOLDS = [1, 2, 3, 4, 5]
+VERSIONS = {"A": "truth at n", "B": "asymptotic truth"}
 
 
 # ---------------------------------------------------------------------
-# Loading and small helpers
+# Loading the truth file
 # ---------------------------------------------------------------------
 
-def load_truth():
+def load_truth(path=TRUTH_PATH):
     """
     Load truth values by sample size and classifier.
     Returns true_auc, a dictionary keyed by (n_sub as text, classifier),
@@ -56,20 +79,19 @@ def load_truth():
     plus the asymptotic values on their own and the list of classifiers.
     """
     # n_sub holds numbers AND the word "asymptotic", so read it as text
-    truth = pd.read_csv(TRUTH_PATH, dtype={"n_sub": str})
+    truth = pd.read_csv(path, dtype={"n_sub": str})
 
     true_auc = {}
     for _, row in truth.iterrows():
         classifier = row["classifier_id"]
         n_sub = str(row["n_sub"]).strip()
-        true_auc[(n_sub, classifier)] = row["true_auc"]
+        true_auc[(n_sub, classifier)] = float(row["true_auc"])
 
     classifiers = sorted(truth["classifier_id"].unique())
 
-    asymptotic_auc = {
-        classifier: true_auc[("asymptotic", classifier)]
-        for classifier in classifiers
-    }
+    asymptotic_auc = {}
+    for c in classifiers:
+        asymptotic_auc[c] = true_auc[("asymptotic", c)]
 
     return true_auc, asymptotic_auc, classifiers
 
@@ -79,7 +101,18 @@ def truth_for(true_auc, classifiers, which):
     One kind of truth as a simple {classifier: true_auc} dictionary.
     `which` is a sample size like 50, or the word "asymptotic".
     """
-    return {c: true_auc[(str(which), c)] for c in classifiers}
+    if str(which) == "asymptotic":
+        key = "asymptotic"
+    else:
+        key = str(int(which))
+    return {c: true_auc[(key, c)] for c in classifiers}
+
+
+def truth_version(true_auc, classifiers, version, n_sub):
+    """Version A gives the truth at n_sub, Version B gives the asymptotic truth."""
+    if version == "A":
+        return truth_for(true_auc, classifiers, n_sub)
+    return truth_for(true_auc, classifiers, "asymptotic")
 
 
 def find_true_best(truth_dict):
@@ -90,182 +123,252 @@ def find_true_best(truth_dict):
 
 
 def pick_power_pair(truth_dict):
-    """The two classifiers with the highest true AUC, truly better one first."""
+    """The two classifiers with the highest true AUC."""
     ranked = sorted(truth_dict, key=lambda c: truth_dict[c], reverse=True)
     return (ranked[0], ranked[1])
 
 
-def get_mean_auc(rep_data, classifiers):
+# ---------------------------------------------------------------------
+# Checking a replicate for bad folds
+# ---------------------------------------------------------------------
+
+def invalid_reason(rep_data, classifiers):
     """
-    Work out the mean AUC for each classifier in one replicate.
-
-    Cleans the data up first:
-      - if the same fold number shows up twice for a classifier, only the
-        first one is used
-      - fold numbers outside 1-5 are ignored
-      - rows with a missing auc value are ignored
-
-    Returns a dictionary like {"gb": 0.81, "svm": 0.83}. A classifier is
-    left out of the dictionary entirely if it has zero usable folds.
+    Goes through every classifier in one replicate. Returns a short note
+    saying what is wrong, or None if every classifier has folds 1-5 with
+    a usable auc.
     """
-    means = {}
-
     for c in classifiers:
         c_rows = rep_data[rep_data["classifier_id"] == c]
 
-        seen_folds = []
-        good_values = []
+        if len(c_rows) == 0:
+            return c + ": no rows"
 
+        auc_for_fold = {}
         for _, row in c_rows.iterrows():
-            fold = row["fold_id"]
-            auc = row["auc"]
-
-            if fold in seen_folds:
-                continue  # already saw this fold number, skip the duplicate
-            seen_folds.append(fold)
+            fold = pd.to_numeric(row["fold_id"], errors="coerce")
+            auc = pd.to_numeric(row["auc"], errors="coerce")
 
             if fold not in EXPECTED_FOLDS:
-                continue  # not a fold number we expect
+                return c + ": unexpected fold_id"
 
-            if pd.isna(auc):
-                continue  # missing value
+            if pd.isna(auc) or auc < 0 or auc > 1:
+                return c + ": invalid auc"
 
-            good_values.append(auc)
+            if fold in auc_for_fold and auc_for_fold[fold] != auc:
+                return c + ": conflicting duplicate fold"
+            auc_for_fold[fold] = auc
 
-        if len(good_values) > 0:
-            means[c] = sum(good_values) / len(good_values)
+        for fold in EXPECTED_FOLDS:
+            if fold not in auc_for_fold:
+                return c + ": missing fold"
 
-    return means
+    return None
 
 
-def get_paired_folds(rep_data, classifier_a, classifier_b):
+def fold_table(rep_data, classifiers):
     """
-    Match up classifier_a's and classifier_b's fold scores by fold_id, so
-    fold 1 of A is paired with fold 1 of B, and so on. Drops duplicate
-    fold rows, fold numbers outside 1-5, and any fold missing a value for
-    either classifier. Returns two lists of the same length.
+    Turns one replicate into a small table: one row per fold (1-5) and
+    one column per classifier.
+    Returns (table, reason). If the replicate has a bad fold, table is
+    None and reason says why.
     """
-    a_rows = rep_data[rep_data["classifier_id"] == classifier_a].drop_duplicates("fold_id")
-    b_rows = rep_data[rep_data["classifier_id"] == classifier_b].drop_duplicates("fold_id")
+    reason = invalid_reason(rep_data, classifiers)
+    if reason is not None:
+        return None, reason
 
-    merged = pd.merge(a_rows, b_rows, on="fold_id", suffixes=("_a", "_b"))
-    merged = merged[merged["fold_id"].isin(EXPECTED_FOLDS)]
-    merged = merged.dropna(subset=["auc_a", "auc_b"])
+    rows = rep_data[rep_data["classifier_id"].isin(classifiers)].copy()
+    rows["fold_id"] = pd.to_numeric(rows["fold_id"])
+    rows["auc"] = pd.to_numeric(rows["auc"])
 
-    return list(merged["auc_a"]), list(merged["auc_b"])
+    # any duplicates left at this point have the same value, keep one
+    rows = rows.drop_duplicates(subset=["classifier_id", "fold_id"])
+
+    table = rows.pivot(index="fold_id", columns="classifier_id", values="auc")
+    table = table.loc[EXPECTED_FOLDS, classifiers]
+    return table, None
+
+
+def get_mean_auc(rep_data, classifiers):
+    """
+    Mean AUC for each classifier in one replicate, like {"gb": 0.81}.
+    Returns an empty dictionary if the replicate has a bad fold.
+    """
+    table, reason = fold_table(rep_data, classifiers)
+    if table is None:
+        return {}
+    return table.mean().to_dict()
+
+
+def declared_winner(mean_auc):
+    """
+    Returns (winner, top_classifiers). winner is None if there is a tie.
+    We round to 12 decimal places only so tiny floating point noise
+    doesn't hide a real tie. It is not display rounding.
+    """
+    rounded = {c: round(v, 12) for c, v in mean_auc.items()}
+    best_value = max(rounded.values())
+    top_classifiers = sorted([c for c in rounded if rounded[c] == best_value])
+
+    if len(top_classifiers) > 1:
+        return None, top_classifiers
+    return top_classifiers[0], top_classifiers
+
+
+def paired_test(table, a, b, truth_dict):
+    """
+    Paired t-test on the 5 fold scores of a and b.
+    Returns "correct", "sign_error", "no_detection", or "truth_tie" if
+    the truth has a and b exactly equal (then neither is truly better).
+    """
+    if truth_dict[a] == truth_dict[b]:
+        return "truth_tie"
+
+    if truth_dict[a] > truth_dict[b]:
+        truly_better = a
+    else:
+        truly_better = b
+
+    # if every fold difference is the same, scipy warns and gives nan.
+    # we count that as no detection, so we hide the warning
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        t_stat, p_value = ttest_rel(table[a], table[b])
+
+    diff = (table[a] - table[b]).mean()
+
+    if pd.isna(p_value) or p_value >= 0.05 or diff == 0:
+        return "no_detection"
+
+    if diff > 0:
+        observed_better = a
+    else:
+        observed_better = b
+
+    if observed_better == truly_better:
+        return "correct"
+    return "sign_error"
 
 
 # ---------------------------------------------------------------------
-# The four quantities for one sample size (Task 1)
+# The four quantities for one sample size and one truth (Task 1)
 # ---------------------------------------------------------------------
 
-def compute_stats(df, true_auc, classifiers, true_best, truth_tie, pair, detail_rows=None):
+def compute_stats(df, truth_dict, classifiers, pair, detail_rows=None, dropped_rows=None):
     """
-    Compute all four statistics for one sample size.
-    true_auc is a {classifier: value} dictionary (see truth_for).
-    pair = (truly better classifier, truly worse classifier)
+    Compute all four statistics for one sample size under one truth.
+    truth_dict is a {classifier: value} dictionary (Version A or B).
+    pair = the two classifiers for the power test. Which one is truly
+    better is decided by truth_dict.
     detail_rows: optional list. If you pass one, a line describing every
     replicate is added to it, so you can see where the averages come from.
+    dropped_rows: optional list. Gets one line per dropped replicate.
     """
+    true_best, truth_tie = find_true_best(truth_dict)
+    a, b = pair
 
     winner_correct = []
-    tie_count = 0
-    truth_tie_skipped = 0
     tau_list = []
     optimism_list = []
     detections = []
-    dropped_replicates = 0
+    ties_excluded = 0
+    truth_tie_skipped = 0
+    dropped = 0
+    used = 0
 
     for rep_id, rep_data in df.groupby("replicate_id"):
 
-        mean_auc = get_mean_auc(rep_data, classifiers)
+        table, reason = fold_table(rep_data, classifiers)
 
-        # if any classifier has no usable folds, we can't compare it to
-        # the others, so skip this replicate entirely
-        if len(mean_auc) < len(classifiers):
-            dropped_replicates += 1
+        # a bad fold anywhere means we skip the whole replicate
+        if table is None:
+            dropped += 1
+            if dropped_rows is not None:
+                dropped_rows.append({"replicate_id": rep_id, "reason": reason})
             continue
+        used += 1
+
+        mean_auc = table.mean().to_dict()
+        winner, top_classifiers = declared_winner(mean_auc)
 
         row = {"replicate_id": rep_id}
         for c in classifiers:
             row["mean_auc_" + c] = round(mean_auc[c], 6)
 
-        # who has the highest mean AUC? (there may be more than one)
-        # the 12 decimal places only guard against tiny floating point
-        # noise, it is not display rounding
-        best_value = max(round(v, 12) for v in mean_auc.values())
-        top_classifiers = sorted([c for c in mean_auc if round(mean_auc[c], 12) == best_value])
-
-        if truth_tie:
-            # the truth file has no single best classifier, so we can't say
-            # whether this replicate got the "right" winner
-            truth_tie_skipped += 1
-            winner = top_classifiers[0]
-            row["winner_correct"] = "skipped_truth_tie"
-        elif len(top_classifiers) > 1:
-            tie_count += 1
-            winner_correct.append(0)  # a tie is never counted as correct
-            winner = top_classifiers[0]  # alphabetical, only used for optimism
-            row["winner_correct"] = 0
+        if winner is None:
+            row["winner"] = ""
+            row["tied_for_first"] = " ".join(top_classifiers)
         else:
-            winner = top_classifiers[0]
-            winner_correct.append(1 if winner == true_best else 0)
-            row["winner_correct"] = 1 if winner == true_best else 0
+            row["winner"] = winner
+            row["tied_for_first"] = ""
 
-        row["winner"] = winner
-        row["tied_for_first"] = " ".join(top_classifiers) if len(top_classifiers) > 1 else ""
+        # winner-correct and optimism
+        if winner is None:
+            # tie for first: no winner, so leave it out and count it
+            ties_excluded += 1
+            row["winner_correct"] = "excluded_tie"
+            row["optimism"] = ""
+        else:
+            if truth_tie:
+                # the truth has no single best classifier, so we can't
+                # say if this winner is right
+                truth_tie_skipped += 1
+                row["winner_correct"] = "skipped_truth_tie"
+            else:
+                if winner == true_best:
+                    winner_correct.append(1)
+                else:
+                    winner_correct.append(0)
+                row["winner_correct"] = winner_correct[-1]
+
+            # optimism: winner's own cross-validated score minus its own true value
+            optimism = mean_auc[winner] - truth_dict[winner]
+            optimism_list.append(optimism)
+            row["optimism"] = round(optimism, 6)
 
         # Kendall's tau: compare the observed order to the true order
-        observed_rank = pd.Series(mean_auc).rank(ascending=False)
-        true_rank = pd.Series({c: -true_auc[c] for c in mean_auc}).rank()
-        tau, _ = kendalltau(observed_rank, true_rank)
+        observed = [mean_auc[c] for c in classifiers]
+        true = [truth_dict[c] for c in classifiers]
+        tau, _ = kendalltau(observed, true)
         tau_list.append(tau)
         row["kendall_tau"] = round(tau, 6)
 
-        # optimism: winner's own cross-validated score minus its own true value
-        optimism_list.append(mean_auc[winner] - true_auc[winner])
-        row["optimism"] = round(mean_auc[winner] - true_auc[winner], 6)
-
         # power: paired t-test between the two named classifiers
-        better, worse = pair
-        folds_better, folds_worse = get_paired_folds(rep_data, better, worse)
+        result = paired_test(table, a, b, truth_dict)
+        detections.append(result)
+        row["power_result"] = result
 
-        if len(folds_better) < 2:
-            detections.append("not_enough_data")
-            row["p_value"] = ""
-            row["power_result"] = "not_enough_data"
-            if detail_rows is not None:
-                detail_rows.append(row)
-            continue
-
-        t_stat, p_value = ttest_rel(folds_better, folds_worse)
-        diff = sum(a - b for a, b in zip(folds_better, folds_worse)) / len(folds_better)
-
-        if p_value < 0.05 and diff > 0:
-            detections.append("correct")
-        elif p_value < 0.05 and diff < 0:
-            detections.append("sign_error")
-        else:
-            detections.append("no_detection")
-
-        row["p_value"] = round(p_value, 6)
-        row["power_result"] = detections[-1]
         if detail_rows is not None:
             detail_rows.append(row)
 
-    n_power = len([d for d in detections if d != "not_enough_data"])
+    # a pair that is tied in the truth can't count for power either way
+    judged = [d for d in detections if d != "truth_tie"]
+
+    def average(values):
+        if len(values) == 0:
+            return None
+        return sum(values) / len(values)
+
+    if len(judged) > 0:
+        power = judged.count("correct") / len(judged)
+        sign_error_rate = judged.count("sign_error") / len(judged)
+    else:
+        power = None
+        sign_error_rate = None
 
     return {
         "n_classifiers": len(classifiers),
-        "replicates_dropped": dropped_replicates,
-        "ties_observed": tie_count,
+        "true_best": true_best,
         "truth_has_a_tie": truth_tie,
+        "replicates_used": used,
+        "replicates_dropped_invalid": dropped,
+        "ties_excluded": ties_excluded,
         "replicates_skipped_for_truth_tie": truth_tie_skipped,
-        "winner_correct_rate": (sum(winner_correct) / len(winner_correct)) if winner_correct else None,
-        "mean_kendall_tau": (sum(tau_list) / len(tau_list)) if tau_list else None,
-        "mean_optimism": (sum(optimism_list) / len(optimism_list)) if optimism_list else None,
-        "power": (detections.count("correct") / n_power) if n_power else None,
-        "sign_error_rate": (detections.count("sign_error") / n_power) if n_power else None,
+        "winner_correct_rate": average(winner_correct),
+        "mean_kendall_tau": average(tau_list),
+        "mean_optimism": average(optimism_list),
+        "power": power,
+        "sign_error_rate": sign_error_rate,
     }
 
 
@@ -273,66 +376,49 @@ def compute_stats(df, true_auc, classifiers, true_best, truth_tie, pair, detail_
 # Power for one named pair at one sample size (Task 3)
 # ---------------------------------------------------------------------
 
-def compute_pair_power(df, true_auc, classifiers, pair, n_sub):
+def compute_pair_power(df, truth_dict, classifiers, pair):
     """
-    Calculate power and sign-error rate for one pair and sample size.
-    true_auc here is the full dictionary keyed by (n_sub as text, classifier),
-    because which classifier is genuinely better is decided at this n_sub.
+    Power and sign-error rate for one pair at one sample size, under one
+    truth. Uses the same bad-fold rule as above, so a bad fold in ANY
+    classifier drops the replicate, even if it's not one of the pair.
     """
     c1, c2 = pair
-    true_auc_1 = true_auc[(str(n_sub), c1)]
-    true_auc_2 = true_auc[(str(n_sub), c2)]
-
-    # Determine the genuinely better classifier at this sample size.
-    if true_auc_1 == true_auc_2:
-        raise ValueError(
-            f"The selected pair has tied true AUCs at n={n_sub}."
-        )
-
-    true_better = c1 if true_auc_1 > true_auc_2 else c2
-
-    correct = 0
-    sign_errors = 0
-    valid_tests = 0
-    no_detection = 0
-    insufficient_data = 0
+    results = []
+    dropped = 0
 
     for _, rep_data in df.groupby("replicate_id"):
-        folds_1, folds_2 = get_paired_folds(rep_data, c1, c2)
-
-        if len(folds_1) < 2:
-            insufficient_data += 1
+        table, reason = fold_table(rep_data, classifiers)
+        if table is None:
+            dropped += 1
             continue
+        results.append(paired_test(table, c1, c2, truth_dict))
 
-        _, p_value = ttest_rel(folds_1, folds_2)
-        observed_diff = sum(
-            a - b for a, b in zip(folds_1, folds_2)
-        ) / len(folds_1)
+    valid_tests = len(results)
+    truth_tie = truth_dict[c1] == truth_dict[c2]
 
-        valid_tests += 1
+    if truth_tie:
+        true_better = "tie"
+    elif truth_dict[c1] > truth_dict[c2]:
+        true_better = c1
+    else:
+        true_better = c2
 
-        if p_value < 0.05 and observed_diff != 0:
-            observed_better = c1 if observed_diff > 0 else c2
-
-            if observed_better == true_better:
-                correct += 1
-            else:
-                sign_errors += 1
-        else:
-            no_detection += 1
+    if valid_tests > 0 and not truth_tie:
+        power = results.count("correct") / valid_tests
+        sign_error_rate = results.count("sign_error") / valid_tests
+    else:
+        power = None
+        sign_error_rate = None
 
     return {
-        "sample_size": n_sub,
         "pair": f"{c1} vs {c2}",
-        "true_auc_gap": abs(true_auc_1 - true_auc_2),
+        "true_auc_gap": abs(truth_dict[c1] - truth_dict[c2]),
         "true_better": true_better,
-        "power": correct / valid_tests if valid_tests else None,
-        "sign_error_rate": (
-            sign_errors / valid_tests if valid_tests else None
-        ),
-        "no_detection": no_detection,
-        "insufficient_data": insufficient_data,
+        "power": power,
+        "sign_error_rate": sign_error_rate,
+        "no_detection": results.count("no_detection"),
         "valid_tests": valid_tests,
+        "replicates_dropped_invalid": dropped,
     }
 
 
@@ -341,42 +427,58 @@ def compute_pair_power(df, true_auc, classifiers, pair, n_sub):
 # ---------------------------------------------------------------------
 
 def run_task1(df, true_auc, classifiers):
-    """Task 1: the Week 1 definitions (asymptotic truth) on the reference files."""
-    truth = truth_for(true_auc, classifiers, "asymptotic")
-    true_best, truth_tie = find_true_best(truth)
-    pair = pick_power_pair(truth)
+    """Task 1: the Week 1 definitions on the reference files, both truths."""
+    # same pair for both truths, so the only thing that changes is the truth
+    pair = pick_power_pair(truth_for(true_auc, classifiers, "asymptotic"))
 
-    print("=== TASK 1: Week 1 definitions (asymptotic truth) ===")
+    print("=== TASK 1: Week 1 definitions, both truths ===")
     print("Rows read:", len(df), "| classifiers:", len(classifiers), classifiers)
-    print("Sample sizes:", [int(x) for x in sorted(df["n_sub"].unique())],
-          "| replicates per sample size:", df.groupby("n_sub")["replicate_id"].nunique().to_dict())
-    print("Power is calculated for the pair:", pair, "(truly better one first)")
+    print("Power is calculated for the pair:", pair)
     print()
 
     rows = []
     all_detail = []
+    all_dropped = []
+
     for n in sorted(df["n_sub"].unique()):
         df_n = df[df["n_sub"] == n]
-        detail = []
-        results = compute_stats(df_n, truth, classifiers, true_best, truth_tie, pair, detail)
-        for d in detail:
-            d["n_sub"] = n
-        all_detail.extend(detail)
+        table_row = {"n_sub": int(n)}
 
-        print(f"--- n_sub = {n} --- (true best: {true_best})")
-        for key, value in results.items():
-            print(f"  {key}: {value}")
+        for version in VERSIONS:
+            truth = truth_version(true_auc, classifiers, version, n)
+            detail = []
+            dropped = []
+            results = compute_stats(df_n, truth, classifiers, pair, detail, dropped)
+
+            for d in detail:
+                d["n_sub"] = int(n)
+                d["truth"] = version
+            for d in dropped:
+                d["n_sub"] = int(n)
+                d["truth"] = version
+            all_detail.extend(detail)
+            all_dropped.extend(dropped)
+
+            print(f"--- n_sub = {n}, Version {version} ({VERSIONS[version]}),"
+                  f" true best: {results['true_best']} ---")
+            for key in ["winner_correct_rate", "mean_kendall_tau", "mean_optimism",
+                        "power", "sign_error_rate", "ties_excluded",
+                        "replicates_dropped_invalid"]:
+                print(f"  {key}: {results[key]}")
+
+            for key in ["winner_correct_rate", "mean_kendall_tau", "mean_optimism",
+                        "power", "sign_error_rate"]:
+                if results[key] is None:
+                    table_row[key + "_" + version] = None
+                else:
+                    table_row[key + "_" + version] = round(results[key], 4)
+
+        table_row["power_pair"] = f"{pair[0]} vs {pair[1]}"
+        table_row["replicates_used"] = results["replicates_used"]
+        table_row["ties_excluded"] = results["ties_excluded"]
+        table_row["replicates_dropped_invalid"] = results["replicates_dropped_invalid"]
+        rows.append(table_row)
         print()
-
-        rows.append({
-            "n_sub": n,
-            "winner_correct_rate": round(results["winner_correct_rate"], 4),
-            "mean_kendall_tau": round(results["mean_kendall_tau"], 4),
-            "mean_optimism": round(results["mean_optimism"], 4),
-            f"power_{pair[0]}_vs_{pair[1]}": round(results["power"], 4),
-            f"sign_error_rate_{pair[0]}_vs_{pair[1]}": round(results["sign_error_rate"], 4),
-            "observed_ties": results["ties_observed"],
-        })
 
     out_path = DATA_DIR / "Task1_results_table.csv"
     pd.DataFrame(rows).to_csv(out_path, index=False)
@@ -384,12 +486,20 @@ def run_task1(df, true_auc, classifiers):
 
     # one line per replicate: the table above is just the averages of this file
     detail_df = pd.DataFrame(all_detail)
-    first = ["n_sub", "replicate_id"] + ["mean_auc_" + c for c in classifiers]
-    last = ["winner", "tied_for_first", "winner_correct", "kendall_tau", "optimism", "p_value", "power_result"]
+    first = ["truth", "n_sub", "replicate_id"] + ["mean_auc_" + c for c in classifiers]
+    last = ["winner", "tied_for_first", "winner_correct", "kendall_tau", "optimism", "power_result"]
     detail_df = detail_df[first + last]
     detail_path = DATA_DIR / "Task1_per_replicate.csv"
     detail_df.to_csv(detail_path, index=False)
     print("Saved replicate-by-replicate results to", detail_path)
+
+    # list of dropped replicates (a replicate is dropped for both truths,
+    # so only list it once). This is empty for the reference files.
+    dropped_df = pd.DataFrame(all_dropped, columns=["truth", "n_sub", "replicate_id", "reason"])
+    dropped_df = dropped_df.drop_duplicates(["n_sub", "replicate_id"]).drop(columns="truth")
+    dropped_path = DATA_DIR / "dropped_replicates.csv"
+    dropped_df.to_csv(dropped_path, index=False)
+    print("Saved dropped replicates to", dropped_path)
     print()
 
 
@@ -404,12 +514,11 @@ def run_task3(df, true_auc, classifiers):
         ("Wide-gap pair", wide_pair),
     ]
 
-    print("Classifiers:", classifiers)
-    all_results = []
-
+    # the pairs are picked using the truth at n = 50
+    truth_50 = truth_for(true_auc, classifiers, 50)
     for label, pair in pairs:
         c1, c2 = pair
-        gap_50 = abs(true_auc[("50", c1)] - true_auc[("50", c2)])
+        gap_50 = abs(truth_50[c1] - truth_50[c2])
 
         print(f"{label} selected at n=50: {c1} vs {c2}; true AUC gap = {gap_50:.6f}")
 
@@ -420,27 +529,31 @@ def run_task3(df, true_auc, classifiers):
 
     print()
 
+    all_results = []
     for n in sorted(df["n_sub"].unique()):
         df_n = df[df["n_sub"] == n]
 
         for label, pair in pairs:
-            result = compute_pair_power(df_n, true_auc, classifiers, pair, n)
-            result["pair_type"] = label
-            all_results.append(result)
+            for version in VERSIONS:
+                truth = truth_version(true_auc, classifiers, version, n)
+                result = compute_pair_power(df_n, truth, classifiers, pair)
 
-            print(
-                f"n={n}, {label}, pair={result['pair']}, "
-                f"gap={result['true_auc_gap']:.6f}, "
-                f"power={result['power']}, "
-                f"sign_error_rate={result['sign_error_rate']}"
-            )
+                row = {"sample_size": int(n), "pair_type": label, "truth": version}
+                row.update(result)
+                all_results.append(row)
+
+                print(
+                    f"n={n}, {label}, Version {version}, pair={result['pair']}, "
+                    f"gap={result['true_auc_gap']:.6f}, "
+                    f"better={result['true_better']}, "
+                    f"power={result['power']}, "
+                    f"sign_error_rate={result['sign_error_rate']}"
+                )
 
     results_df = pd.DataFrame(all_results)
     out_path = DATA_DIR / "task3_power_results.csv"
     results_df.to_csv(out_path, index=False)
-
     print("\nSaved results to", out_path)
-    print(results_df.to_string(index=False))
     print()
 
 

@@ -1,5 +1,5 @@
-n_sub,winner_correct_rate,mean_kendall_tau,mean_optimism,power_gb_vs_svm,sign_error_rate_gb_vs_svm,observed_ties
-50,0.13,0.0177,-0.0352,0.03,0.05,4
-100,0.1,0.2008,-0.0439,0.02,0.06,4
-200,0.05,0.3358,-0.0216,0.0,0.11,2
-500,0.08,0.4728,-0.0091,0.0,0.2,1
+n_sub,winner_correct_rate_A,mean_kendall_tau_A,mean_optimism_A,power_A,sign_error_rate_A,winner_correct_rate_B,mean_kendall_tau_B,mean_optimism_B,power_B,sign_error_rate_B,power_pair,replicates_used,ties_excluded,replicates_dropped_invalid
+50,0.4375,0.3166,0.1074,0.03,0.05,0.1354,0.0177,-0.0325,0.03,0.05,gb vs svm,100,4,0
+100,0.4167,0.5091,0.0545,0.06,0.02,0.1042,0.2008,-0.0444,0.02,0.06,gb vs svm,100,4,0
+200,0.4796,0.6908,0.0392,0.11,0.0,0.051,0.3358,-0.0226,0.0,0.11,gb vs svm,100,2,0
+500,0.697,0.8063,0.0221,0.2,0.0,0.0808,0.4728,-0.0091,0.0,0.2,gb vs svm,100,1,0

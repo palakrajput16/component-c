@@ -1,5 +1,5 @@
-n_sub,replicates,winner_correct_rate_A,winner_correct_rate_B,mean_optimism_A,mean_optimism_B,observed_tie_replicates
-50,100,0.420000,0.130000,0.105854,-0.035243,4
-100,100,0.400000,0.100000,0.055894,-0.043918,4
-200,100,0.470000,0.050000,0.040562,-0.021601,2
-500,100,0.690000,0.080000,0.021963,-0.009097,1
+n_sub,replicates_used,best_classifier_A,best_classifier_B,winner_correct_rate_A,winner_correct_rate_B,mean_optimism_A,mean_optimism_B,observed_tie_replicates,replicates_dropped_invalid
+50,100,logreg,gb,0.437500,0.135417,0.107384,-0.032545,4,0
+100,100,logreg,gb,0.416667,0.104167,0.054509,-0.044416,4,0
+200,100,svm,gb,0.479592,0.051020,0.039204,-0.022629,2,0
+500,100,svm,gb,0.696970,0.080808,0.022137,-0.009083,1,0
