@@ -1,179 +1,101 @@
-# Component C
+# Component C: the statistics and the calculator
 
-## Submission Information
+**Course:** CSIT332 Principles of Machine Learning, semester project
+**Component:** C (statistics, sample-size calculator, paper mapping)
+**Group:** 4
+**Members:** Palak Rajput, Sinchana Naik, Rouchelle Philip
+**Repository:** https://github.com/palakrajput16/component-c
 
-**Component:** C  
-**Group Number:** 4
-**Week:** 1  
-**Course:** CSIT332 - Principles of Machine Learning
+## What this repository does
 
-### Contributors
+Applied studies often compare several classifiers on a few hundred samples and name the best one. This project measures how often that conclusion can be trusted. Component B runs thousands of small simulated studies on real datasets where every classifier's true performance is known. Component C (this repository) turns those results into statistics, a planning calculator, and a verdict on published papers coded by Component D.
 
-- Palak Rajput
-- Sinchana Naik
-- Rouchelle Philip
+We always compare a simulated study with the **true AUC at the same sample size**, not the large-sample (asymptotic) AUC. Week 2 showed why: with the asymptotic truth, optimism came out negative, which is impossible.
 
----
+## Headline results (Week 4)
 
-## Overview
+Based on seven real datasets (adult, bank_marketing, covertype, credit_default, diabetes130, kick, magic_gamma) and 107 published papers.
 
-This repository contains the Week 1 work for Component C.
+- With six classifiers and cv5, the true best model is named 36% of the time at n = 100 (chance is 17%) and 66% at n = 2000.
+- The winner's AUC is overstated by 0.067 at n = 100 and by 0.008 at n = 2000.
+- With cv5 and the ordinary paired t-test, only true gaps of 0.05 or more reach 80% power, and only at n = 2000. With the Nadeau-Bengio corrected test, no gap group reaches 0.80 by n = 2000.
+- 76 of the 107 papers could be mapped. 60 of them (78.9%, 95% CI 68.5% to 86.6%) would put the truly better model first less than 80% of the time. Single-split papers are the weakest: median reliability 0.61, against 0.83 for cross-validation.
+- The 78.9% is probably a lower bound (winner's curse; only the top two models are compared).
 
-The implementation covers the four required statistics:
-
-1. Winner-correct rate
-2. Kendall's tau
-3. Optimism
-4. Power using a paired t-test for c1 vs c2
-
-The analysis is performed for:
-
-- `n_sub = 100`
-- `n_sub = 500`
-
-The repository also contains the supplied toy data, the extended generated results, the code used to generate the extended results, and the written hand calculations.
-
----
-
-## Folder Structure
+## Repository layout
 
 ```text
 component-c/
 ├── README.md
-└── Week_1/
-    ├── data/
-    │   ├── truth.csv                    supplied truth (c1, c2, c3)
-    │   ├── results.csv                  supplied replicate 1 (15 rows)
-    │   ├── results_extended.csv         600 generated rows
-    │   ├── edge_case_truth.csv          test truth (includes a truth tie)
-    │   └── edge_case_results.csv        test results, one problem per replicate
-    ├── docs/
-    │   ├── Hand_Calculations.pdf
-    │   ├── Edge_Cases.pdf               our edge-case rules
-    │   └── Summary_Results.md
-    └── src/
-        ├── generate_results.py          makes results_extended.csv
-        ├── compute_statistics.py        the four statistics and all the checks
-        ├── make_edge_case_data.py       makes the edge-case test files
-        └── test_edge_cases.py           56 checks (every rule + hand calculation)
+├── Week_1/   definitions, edge cases, verification (no real data)
+├── Week_2/   reference results, two versions of truth, close and wide pair power
+├── Week_3/   three protocols, candidate count, pair-level power, first calculator
+└── Week_4/   real datasets, final calculator, reliability model, paper mapping
+    ├── data/      inputs (Group 5 results and truth, audit_merged.csv, commit notes)
+    ├── src/       task1_real_data.py, task2_calculator.py,
+    │              task3_ordering_reliability.py, task4_map_papers.py
+    ├── Results/   all tables, plots and mapping.csv
+    ├── docs/      one write-up per task
+    ├── requirements.txt
+    └── README.md  details for Week 4
 ```
 
-When you run `compute_statistics.py` it also saves `<name>_summary.csv` and
-`<name>_replicate_log.csv` in `data/`. The log has one line per replicate,
-and says why a replicate was dropped if it was.
-
----
-
-# How to Run the Code
-
-You need Python 3 with `pandas`, `numpy` and `scipy` (`pip install pandas scipy numpy`).
-The scripts find the `data/` folder by themselves, so you can run them from any folder.
+## How to run
 
 ```bash
-cd Week_1/src
-python generate_results.py          # 1. makes results_extended.csv (fixed seed, same every time)
-python compute_statistics.py        # 2. the four statistics on the toy data
-python make_edge_case_data.py       # 3. makes the edge-case test files
-python compute_statistics.py --truth ../data/edge_case_truth.csv --results ../data/edge_case_results.csv
-python test_edge_cases.py           # 4. should end with: 56 passed, 0 failed
+pip install -r Week_4/requirements.txt
+cd Week_4/src
+python task1_real_data.py             # four quantities on seven datasets (about 2 minutes)
+python task2_calculator.py            # power calculator, three groupings (about 3 minutes)
+python task3_ordering_reliability.py  # reliability table and logistic fit (seconds)
+python task4_map_papers.py            # maps the 107 papers (needs tasks 2 and 3 first)
 ```
 
----
+About 5 minutes in total on a 2-core machine. Nothing is random. Scripts find their data relative to their own location, so they can be run from any folder. The pinned versions are in `Week_4/requirements.txt` (tested with Python 3.13).
 
-# Results on the toy data
+Earlier weeks:
 
-| Statistic | n_sub = 100 | n_sub = 500 |
-|:--|--:|--:|
-| Winner-correct rate | 0.90 | 1.00 |
-| Mean Kendall's tau | 0.9333 | 1.0000 |
-| Mean optimism | 0.004081 | -0.001884 |
-| Power, c1 vs c2 | 0.30 | 0.85 |
-| Sign-error rate, c1 vs c2 | 0.00 | 0.00 |
+```bash
+cd Week_1/src && python test_edge_cases.py      # should end with: 56 passed, 0 failed
+cd Week_2/src && python compute_statistics.py   # Task 1 and Task 3; test_edge_cases.py: 15 passed
+cd Week_3/src && python task1_protocols.py && python task2_candidate_count.py && python task3_pair_power.py
+```
 
-No replicates were dropped and there were no ties. These are the same numbers we had before the changes.
-For replicate 1 at n_sub = 100 the code gives the same answers as our hand calculation: winner c2 (wrong),
-tau = 1/3, optimism = 0.010, p = 0.351 (no detection). `test_edge_cases.py` checks this too.
+## Inputs and where they come from
 
----
-
-# Edge cases (updated after feedback)
-
-Our toy data doesn't have any of the edge cases, so we made `edge_case_results.csv`,
-where each replicate has one problem on purpose:
-
-| Replicate | What's wrong | What happens |
-|:--:|:--|:--|
-| 1 | nothing | used, correct detection |
-| 2 | c1 and c2 tie | counted as a tie, not correct, c1 picked |
-| 3 | c2 significantly beats c1 | sign error |
-| 4 | blank AUC | fold dropped for all classifiers |
-| 5 | AUC outside [0, 1] | fold dropped for all classifiers |
-| 6 | only one usable fold | power not tested |
-| 7 | all AUCs of one classifier blank | dropped |
-| 8 | classifier missing | dropped |
-| 9 | c1, c2, c4 (c3 missing) | dropped |
-| 10 | duplicate fold row | dropped |
-| 11 | unexpected fold number | dropped |
-| 12 | missing fold row / unequal folds | dropped |
-| 13 | all fold differences the same | power not tested |
-| `edge_truthtie` | truth tie (c1 = c2) | winner-correct and power "not defined" |
-
-What we changed in `compute_statistics.py`:
-
-- We now check for **ties in the truth file** instead of just using `idxmax()`.
-- **Classifiers aren't hardcoded.** We read them from `truth.csv`, and the folds from the protocol.
-  We replaced `len(mean_auc) < 3` with a check on the actual names, so c1, c2, c4 with c3 missing gets caught.
-- **Each replicate's rows are checked** first: missing, duplicate and unexpected fold rows,
-  and classifiers with different folds.
-- For **power**, we check the pair against truth and take the better one from truth.
-
-All the rules are written out in `docs/Edge_Cases.pdf`.
-
----
-
-## Week 2: Running the code on the reference results
-
-Week 2 uses the reference files from the LMS, `reference_results.csv` and `reference_truth.csv` (6 classifiers, 4 sample sizes, 100 replicates each, 12,000 rows).
-
-| Task | What it covers | Done by |
+| Input | Source | Pinned to |
 |---|---|---|
-| Task 1 | The four quantities (winner-correct rate, Kendall's tau, optimism, power) on the reference files, using the abundant-data truth | Palak Rajput |
-| Task 2 | Winner-correct rate and optimism computed with both versions of truth | Rouchelle Philip |
-| Task 3 | Power for a close pair and a wide-gap pair | Sinchana Naik |
+| Replicate results and truth for 7 real datasets | Group 5, Component B: https://github.com/rk4500/CSIT332-Component-B | commit 6aaadc6 (see `Week_4/data/GROUP5_COMMIT.txt`) |
+| Coded table of 107 published papers | Groups 3 and 8, Component D: https://github.com/VivekRay19/ML-Semester-Research-Project | commit 4201693 (copy in `Week_4/data/audit_merged.csv`) |
 
-### Week 2 folder
+## What each week covers
 
-```text
-Week_2/
-├── data/
-│   ├── reference_results.csv
-│   ├── reference_truth.csv
-│   ├── Task1_results_table.csv
-│   ├── Task1_per_replicate.csv
-│   └── task3_power_results.csv
-├── docs/
-│   └── Task1_Results.pdf
-└── src/
-    ├── compute_statistics.py
-    └── test_edge_cases.py
-```
+| Week | Task | Where |
+|---|---|---|
+| 1 | Definitions with worked examples, edge cases, verification of our own code, ambiguity list | `Week_1/docs/` |
+| 2 | Four quantities on the reference run; two versions of truth and why they differ; power for a close and a wide pair | `Week_2/` |
+| 3 | Protocols (split80, cv5, repcv5x10); does trying more models help; power for all 15 pairs with two tests; first calculator | `Week_3/` |
+| 4 | Four quantities on real data; planning calculator; ordering reliability; mapping of published papers; headline | `Week_4/` |
 
+## Decisions we made where the instructions were silent
 
-### How to run
+- Exact ties for first place are left out of winner-correct in Task 1 (296 replicates, reported). In Task 3 a tie counts as a wrong ordering (1,341 ties), because the study did not identify the better model.
+- A replicate with an invalid fold is dropped and counted (none occurred in Week 4).
+- When pooling pairs, every (dataset, pair) cell has equal weight.
+- A paper whose winner does not score above its runner-up gets a gap of 0 and the flag `gap_not_positive` (5 papers).
+- For k-fold papers whose sample size is not one of the calculator's six sizes, power is interpolated in ln(n) (flag `power_interpolated`, 4 papers).
 
-```bash
-cd Week_2/src
-python compute_statistics.py          # Task 1 and Task 3
-python compute_statistics.py task1    # Task 1 only
-python compute_statistics.py task3    # Task 3 only
-python test_edge_cases.py             # should end with: 15 passed, 0 failed
-```
+Full list of ambiguities and assumptions: `Week_1/docs/Ambiguity_List.md`.
 
-### What each file does
+## Limitations
 
-- `compute_statistics.py` holds Task 1 and Task 3 in one file. It finds the data folder relative to itself, so it can be run from any folder.
-- `Task1_results_table.csv` has the four quantities at each of the four sample sizes.
-- `Task1_per_replicate.csv` has one line per replicate (400 lines). The Task 1 table is the average of these lines.
-- `task3_power_results.csv` has power and sign-error rate for the close pair and the wide-gap pair at each sample size.
-- `Task1_Results.pdf` is the Task 1 write-up, with a worked example for one replicate.
-- `test_edge_cases.py` checks the tie, missing-data and fold-handling rules on small made-up datasets.
+- Only seven datasets. Group 5's six additional datasets were not used in these results.
+- Cells are thin and linked: six classifiers share 15 pairs, and the 0.10-or-more gap group rests on only 4 to 10 pairs at most sizes.
+- repcv5x10 was only run up to n = 500.
+- One reliability curve is fitted for all datasets, so low-prevalence data is not treated separately.
+- The reliability of a paper is read from its reported gap, which is inflated by the winner's curse, so the unreliable share is a lower bound.
+
+## Where to read more
+
+- `Week_4/README.md` and `Week_4/docs/`: one write-up per task with every table and the reasoning.
+- `Week_4/Results/mapping.csv`: the verdict for every paper.
